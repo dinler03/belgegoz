@@ -6,13 +6,13 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 use belge::model::Invoice;
 use belge::pdf::Op;
-use belge::{convert, fmt, parser, pdf};
+use belge::{convert, desktop, fmt, parser, pdf};
 use eframe::egui::{
     self, Align2, Color32, CornerRadius, FontFamily, FontId, Pos2, Rect, RichText, Sense, Stroke, StrokeKind, Vec2,
 };
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::time::Duration;
 
 const TITLE: &str = "BelgeGöz";
 const DESK: Color32 = Color32::from_rgb(0xd9, 0xdd, 0xe2);
@@ -23,15 +23,6 @@ const RULE: Color32 = Color32::from_rgb(0xd3, 0xd7, 0xdd);
 /// GİB amblemindeki kırmızı: seçim ve ana eylem rengi.
 const ACCENT: Color32 = Color32::from_rgb(0xb3, 0x17, 0x1f);
 const ROW_H: f32 = 62.0;
-
-fn open_file(path: &Path) {
-    #[cfg(target_os = "windows")]
-    let _ = Command::new("cmd").arg("/C").arg("start").arg("").arg(path).spawn();
-    #[cfg(target_os = "macos")]
-    let _ = Command::new("open").arg(path).spawn();
-    #[cfg(all(unix, not(target_os = "macos")))]
-    let _ = Command::new("xdg-open").arg(path).spawn();
-}
 
 /// Klasördeki (alt klasörler dahil) tüm .xml dosyaları.
 fn scan(dir: &Path, depth: u8, out: &mut Vec<PathBuf>) {
@@ -107,6 +98,7 @@ struct App {
     font_ratio: Option<f32>,
     scroll_to_sel: bool,
     msg: Option<(bool, String)>,
+    print_dir: desktop::PrintDir,
 }
 
 impl App {
@@ -202,7 +194,6 @@ impl App {
             return;
         };
         let (mut ok, mut failed) = (0, 0);
-        let mut used = HashSet::new();
         for d in &self.docs {
             let Ok(inv) = &d.inv else {
                 failed += 1;
@@ -214,12 +205,7 @@ impl App {
                 .map(|s| s.to_string_lossy().into_owned())
                 .unwrap_or_else(|| "belge".into());
             // Aynı adlı dosyalar ve mevcut PDF'ler üzerine yazılmasın.
-            let mut out = dir.join(format!("{stem}.pdf"));
-            let mut n = 2;
-            while out.exists() || !used.insert(out.clone()) {
-                out = dir.join(format!("{stem} ({n}).pdf"));
-                n += 1;
-            }
+            let out = desktop::free_path(dir.join(format!("{stem}.pdf")));
             match convert::write_pdf(inv, &out) {
                 Ok(()) => ok += 1,
                 Err(_) => failed += 1,
@@ -230,18 +216,23 @@ impl App {
 
     /// Geçici PDF üretip sistem görüntüleyicisinde açar; oradan yazdırılır.
     fn print(&mut self) {
-        let Some((d, inv)) = self.current() else { return };
+        let Some(d) = self.docs.get(self.sel) else { return };
+        let Ok(inv) = &d.inv else { return };
         let stem = d
             .path
             .file_stem()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_else(|| "belge".into());
-        let tmp = std::env::temp_dir().join(format!("belgegoz-{stem}.pdf"));
-        self.msg = Some(match convert::write_pdf(inv, &tmp) {
-            Ok(()) => {
-                open_file(&tmp);
-                (true, "PDF açıldı. Yazdırmak için Ctrl+P kullanın.".into())
-            }
+        let result = self
+            .print_dir
+            .file(&stem)
+            .map_err(|e| format!("geçici klasör oluşturulamadı: {e}"))
+            .and_then(|tmp| {
+                convert::write_pdf(inv, &tmp)?;
+                desktop::open_file(&tmp).map_err(|e| format!("PDF açılamadı: {e}"))
+            });
+        self.msg = Some(match result {
+            Ok(()) => (true, "PDF açıldı. Yazdırmak için Ctrl+P kullanın.".into()),
             Err(e) => (false, e),
         });
     }
@@ -635,6 +626,11 @@ impl eframe::App for App {
             .frame(egui::Frame::new().fill(DESK))
             .show(root, |ui| self.page_view(ui));
     }
+
+    /// Kapanışta yazdırma için üretilen PDF'leri siler.
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        self.print_dir = Default::default();
+    }
 }
 
 fn setup(ctx: &egui::Context) {
@@ -682,6 +678,7 @@ fn icon() -> egui::IconData {
 }
 
 fn main() -> eframe::Result<()> {
+    desktop::remove_stale_print_dirs(&std::env::temp_dir(), Duration::from_secs(24 * 60 * 60));
     let opts = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(TITLE)

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 dinler03
 use belge::convert::convert;
+use belge::desktop::{free_path, open_file};
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode};
+use std::process::ExitCode;
 
 const USAGE: &str = "\
 belgegoz-cli — e-Fatura, e-Arşiv, e-Müstahsil ve e-İrsaliye XML dosyalarını PDF'e çevirir
@@ -19,6 +20,8 @@ SEÇENEKLER:
     -V, --version        Sürümü göster.
 
 Bir klasör verilirse içindeki tüm .xml dosyaları dönüştürülür.
+Aynı adlı PDF varsa üzerine yazılmaz, adına (2), (3)... eklenir; yalnız -o ile verilen
+.pdf dosyasının üzerine yazılır.
 ";
 
 #[derive(Default)]
@@ -71,24 +74,13 @@ fn expand(inputs: &[PathBuf]) -> Result<Vec<PathBuf>, String> {
     Ok(files)
 }
 
+/// Yalnız `-o` ile açıkça verilen .pdf dosyasının üzerine yazılır; diğerlerinde boş bir ad seçilir.
 fn output_for(input: &Path, out: &Option<PathBuf>, multi: bool) -> PathBuf {
     let name = input.with_extension("pdf");
     match out {
-        None => name,
+        None => free_path(name),
         Some(o) if !multi && o.extension().is_some_and(|x| x.eq_ignore_ascii_case("pdf")) => o.clone(),
-        Some(o) => o.join(name.file_name().unwrap_or_default()),
-    }
-}
-
-fn open_file(path: &Path) {
-    #[cfg(target_os = "windows")]
-    let r = Command::new("cmd").arg("/C").arg("start").arg("").arg(path).spawn();
-    #[cfg(target_os = "macos")]
-    let r = Command::new("open").arg(path).spawn();
-    #[cfg(all(unix, not(target_os = "macos")))]
-    let r = Command::new("xdg-open").arg(path).spawn();
-    if let Err(e) = r {
-        eprintln!("  PDF açılamadı: {e}");
+        Some(o) => free_path(o.join(name.file_name().unwrap_or_default())),
     }
 }
 
@@ -132,8 +124,10 @@ fn main() -> ExitCode {
         match convert(f, &out) {
             Ok(()) => {
                 println!("{} -> {}", f.display(), out.display());
-                if args.open {
-                    open_file(&out);
+                if args.open
+                    && let Err(e) = open_file(&out)
+                {
+                    eprintln!("  PDF açılamadı: {e}");
                 }
             }
             Err(e) => {

@@ -70,6 +70,9 @@ belgegoz-cli --help                      # tüm seçenekler
 
 Windows'ta bir XML dosyasını `belgegoz-cli.exe` üzerine sürükleyip bırakmak yeterlidir.
 
+Aynı adlı bir PDF zaten varsa üzerine yazılmaz; yenisi `fatura (2).pdf` adıyla kaydedilir. Yalnızca `-o` ile
+adını verdiğiniz PDF dosyasının üzerine yazılır.
+
 ## GİB görünüm düzeni
 
 Belgeler, GİB'in örnek görünüm şablonlarındaki yerleşime göre uygulamanın kendi çizim motoruyla üretilir
@@ -82,7 +85,8 @@ olarak üretilir.
 ## Gizlilik
 
 Program hiçbir veriyi internete göndermez. **Yazdır** düğmesi, belgenin bir PDF kopyasını sistemin geçici
-klasörüne (`belgegoz-*.pdf`) yazar; paylaşılan bir bilgisayarda bu dosyaları silebilirsiniz.
+klasöründe yalnız size açık bir alt klasöre (`belgegoz-yazdir-*`) yazar; program kapanınca bu klasör silinir.
+Silinemeyen kopyalar (ör. görüntüleyici dosyayı açık tutuyorsa) bir günden eskiyse sonraki açılışta temizlenir.
 
 ## Bilinen sınırlamalar
 
@@ -129,6 +133,7 @@ src/parser.rs, src/model.rs    UBL-TR ayrıştırma ve veri modeli
 src/pdf.rs                     sayfa yerleşimi ve PDF yazımı
 src/gib.rs                     karekod içeriği ve GİB logoları
 src/fmt.rs, src/convert.rs     Türkçe biçimlendirme, dönüşüm yardımcıları
+src/desktop.rs                 PDF açma, dosya adları, geçici yazdırma klasörü
 src/main.rs                    komut satırı aracı
 src/bin/belgegoz.rs            arayüz
 build.rs                       Windows .exe ikonu

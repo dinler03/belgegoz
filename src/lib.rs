@@ -4,6 +4,7 @@
 //! yerleştirir ve PDF üretir. Komut satırı aracı ve arayüz bu kütüphaneyi kullanır.
 
 pub mod convert;
+pub mod desktop;
 pub mod fmt;
 pub mod gib;
 pub mod model;

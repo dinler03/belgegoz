@@ -64,16 +64,16 @@ impl Fnt {
             .collect()
     }
 
+    /// Karakterin yazı tipi birimindeki genişliği.
+    fn advance(&self, c: char) -> f32 {
+        self.face
+            .glyph_index(c)
+            .and_then(|g| self.face.glyph_hor_advance(g))
+            .unwrap_or(0) as f32
+    }
+
     fn width(&self, s: &str, size: f32) -> f32 {
-        let sum: f32 = s
-            .chars()
-            .map(|c| {
-                self.face
-                    .glyph_index(c)
-                    .and_then(|g| self.face.glyph_hor_advance(g))
-                    .unwrap_or(0) as f32
-            })
-            .sum();
+        let sum: f32 = s.chars().map(|c| self.advance(c)).sum();
         sum / self.upem * size
     }
 }
@@ -215,30 +215,23 @@ impl<'a> Layout<'a> {
             let mut cur = String::new();
             for word in para.split_whitespace() {
                 let mut word = word.to_string();
-                // Tek başına sığmayan sözcük: parçala.
-                while f.width(&word, size) > w {
-                    let mut cut = String::new();
-                    let mut rest = String::new();
-                    let mut full = false;
-                    for ch in word.chars() {
-                        if !full && (cut.is_empty() || f.width(&format!("{cut}{ch}"), size) <= w) {
-                            cut.push(ch);
-                        } else {
-                            full = true;
-                            rest.push(ch);
-                        }
-                    }
+                // Tek başına sığmayan sözcük: tek geçişte parçala.
+                if f.width(&word, size) > w {
                     if !cur.is_empty() {
                         out.push(std::mem::take(&mut cur));
                     }
-                    out.push(cut);
-                    word = rest;
-                    if word.is_empty() {
-                        break;
+                    let mut piece = String::new();
+                    let mut units = 0.0;
+                    for ch in word.chars() {
+                        let advance = f.advance(ch);
+                        if !piece.is_empty() && (units + advance) / f.upem * size > w {
+                            out.push(std::mem::take(&mut piece));
+                            units = 0.0;
+                        }
+                        piece.push(ch);
+                        units += advance;
                     }
-                }
-                if word.is_empty() {
-                    continue;
+                    word = piece;
                 }
                 let cand = if cur.is_empty() {
                     word.clone()
@@ -920,4 +913,26 @@ pub fn render(inv: &Invoice) -> Result<Vec<u8>, String> {
         page.finish();
     }
     doc.finish().map_err(|e| format!("PDF oluşturulamadı: {e:?}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn long_word_is_split_quickly() {
+        let fonts = Fonts {
+            reg: Fnt::new(REGULAR).unwrap(),
+            bold: Fnt::new(BOLD).unwrap(),
+        };
+        let layout = Layout::new(&fonts);
+        let word = "A".repeat(60_000);
+
+        let start = std::time::Instant::now();
+        let lines = layout.wrap(&word, false, 8.0, 100.0);
+
+        assert!(start.elapsed().as_secs() < 3, "satır kırma {:?} sürdü", start.elapsed());
+        assert_eq!(lines.concat(), word);
+        assert!(lines.iter().all(|l| fonts.reg.width(l, 8.0) <= 100.0));
+    }
 }
