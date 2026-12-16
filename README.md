@@ -33,8 +33,8 @@ Windows (x86-64) üzerinde çalışır.
 
 ## Kurulum
 
-Hazır programlar deponun [Releases](../../releases) bölümünde yayımlanır. Henüz sürüm yoksa
-[kaynaktan derleyin](#kaynaktan-derleme).
+Hazır programlar deponun [Releases](../../releases) bölümündedir. İsterseniz
+[kaynaktan da derleyebilirsiniz](#kaynaktan-derleme).
 
 - **Windows:** Zip dosyasını açın, `belgegoz.exe` dosyasını çift tıklayın.
 - **Linux:** Arşivi açın ve `./belgegoz` komutunu çalıştırın. Arayüz için OpenGL, dosya seçme

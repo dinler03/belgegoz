@@ -37,4 +37,9 @@ jobs:
       - name: Yayımla
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" paket/* --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          # Sürüm notları CHANGELOG.md içindeki ilgili bölümden alınır.
+          awk -v bas="## [${GITHUB_REF_NAME#v}]" 'index($0, bas) == 1 { al = 1; next } /^## \[/ { al = 0 } al' \
+            CHANGELOG.md > notlar.md
+          test -s notlar.md
+          gh release create "$GITHUB_REF_NAME" paket/* --title "BelgeGöz ${GITHUB_REF_NAME#v}" --notes-file notlar.md
