@@ -1,0 +1,40 @@
+name: Sürüm
+
+# "v0.1.0" gibi bir etiket gönderildiğinde Linux ve Windows paketlerini yayımlar.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  yayimla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Araçlar
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-gnu
+          rustup default stable
+      - name: Derle
+        run: |
+          cargo build --locked --release --features gui
+          cargo build --locked --release --features gui --target x86_64-pc-windows-gnu
+      - name: Paketle
+        run: |
+          ad="belgegoz-$GITHUB_REF_NAME"
+          belgeler="LICENSE THIRD_PARTY_LICENSES.md README.md assets/LICENSE-Liberation.txt docs/ekran/arayuz.png docs/ekran/ornek-fatura.png"
+          mkdir -p "linux/$ad" "windows/$ad" paket
+          cp --parents $belgeler assets/icon/icon.svg assets/icon/belgegoz.desktop "linux/$ad"
+          cp target/release/{belgegoz,belgegoz-cli} "linux/$ad"
+          cp --parents $belgeler "windows/$ad"
+          cp target/x86_64-pc-windows-gnu/release/{belgegoz,belgegoz-cli}.exe "windows/$ad"
+          tar -czf "paket/$ad-linux-x86_64.tar.gz" -C linux "$ad"
+          (cd windows && zip -r "../paket/$ad-windows-x86_64.zip" "$ad")
+      - name: Yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" paket/* --title "$GITHUB_REF_NAME" --generate-notes

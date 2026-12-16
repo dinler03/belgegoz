@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=BelgeGöz
+Comment=e-Fatura, e-Arşiv, e-İrsaliye ve e-Müstahsil belgelerini görüntüleme
+Exec=belgegoz %F
+Icon=belgegoz
+Terminal=false
+Categories=Office;Finance;Viewer;
+MimeType=application/xml;text/xml;
+StartupWMClass=belgegoz

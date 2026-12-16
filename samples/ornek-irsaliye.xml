@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2"
+                xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+                xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>TR1.2.1</cbc:CustomizationID>
+  <cbc:ProfileID>TEMELIRSALIYE</cbc:ProfileID>
+  <cbc:ID>IRS2026000000077</cbc:ID>
+  <cbc:UUID>5c1d7e3a-2b4f-4e8a-9d10-7a6b3c2e1f00</cbc:UUID>
+  <cbc:IssueDate>2026-11-25</cbc:IssueDate>
+  <cbc:IssueTime>08:00:00</cbc:IssueTime>
+  <cbc:DespatchAdviceTypeCode>SEVK</cbc:DespatchAdviceTypeCode>
+  <cbc:Note>Mal teslimde sayılarak kontrol edilmelidir.</cbc:Note>
+  <cac:OrderReference><cbc:ID>SIP-2026-0457</cbc:ID><cbc:IssueDate>2026-11-20</cbc:IssueDate></cac:OrderReference>
+  <cac:DespatchSupplierParty><cac:Party>
+    <cac:PartyIdentification><cbc:ID schemeID="VKN">1234567890</cbc:ID></cac:PartyIdentification>
+    <cac:PartyName><cbc:Name>ÖRNEK YAZILIM TİCARET ANONİM ŞİRKETİ</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Işıklar Caddesi</cbc:StreetName><cbc:CitySubdivisionName>Çankaya</cbc:CitySubdivisionName><cbc:CityName>Ankara</cbc:CityName><cac:Country><cbc:Name>Türkiye</cbc:Name></cac:Country></cac:PostalAddress>
+  </cac:Party></cac:DespatchSupplierParty>
+  <cac:DeliveryCustomerParty><cac:Party>
+    <cac:PartyIdentification><cbc:ID schemeID="VKN">5555555555</cbc:ID></cac:PartyIdentification>
+    <cac:PartyName><cbc:Name>ŞAHİN LOJİSTİK LTD. ŞTİ.</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Depo Sokak</cbc:StreetName><cbc:CitySubdivisionName>Kadıköy</cbc:CitySubdivisionName><cbc:CityName>İstanbul</cbc:CityName><cac:Country><cbc:Name>Türkiye</cbc:Name></cac:Country></cac:PostalAddress>
+  </cac:Party></cac:DeliveryCustomerParty>
+  <cac:Shipment>
+    <cbc:ID>1</cbc:ID>
+    <cac:Delivery>
+      <cac:DeliveryAddress><cbc:StreetName>Depo Sokak</cbc:StreetName><cbc:BuildingNumber>3</cbc:BuildingNumber><cbc:CitySubdivisionName>Kadıköy</cbc:CitySubdivisionName><cbc:CityName>İstanbul</cbc:CityName></cac:DeliveryAddress>
+      <cac:CarrierParty><cac:PartyName><cbc:Name>HIZLI NAKLİYAT A.Ş.</cbc:Name></cac:PartyName></cac:CarrierParty>
+      <cac:Despatch><cbc:ActualDespatchDate>2026-11-25</cbc:ActualDespatchDate><cbc:ActualDespatchTime>09:30:00</cbc:ActualDespatchTime></cac:Despatch>
+    </cac:Delivery>
+    <cac:ShipmentStage><cac:DriverPerson><cbc:FirstName>Ömer</cbc:FirstName><cbc:FamilyName>Yıldız</cbc:FamilyName><cbc:NationalityID>33333333330</cbc:NationalityID></cac:DriverPerson></cac:ShipmentStage>
+    <cac:TransportHandlingUnit><cac:TransportEquipment><cbc:ID>06 ABC 123</cbc:ID></cac:TransportEquipment></cac:TransportHandlingUnit>
+  </cac:Shipment>
+  <cac:DespatchLine><cbc:ID>1</cbc:ID><cbc:DeliveredQuantity unitCode="C62">10</cbc:DeliveredQuantity><cac:Item><cbc:Name>Barkod Okuyucu Çift Yönlü</cbc:Name><cac:SellersItemIdentification><cbc:ID>BKD-001</cbc:ID></cac:SellersItemIdentification></cac:Item></cac:DespatchLine>
+  <cac:DespatchLine><cbc:ID>2</cbc:ID><cbc:DeliveredQuantity unitCode="C62">2</cbc:DeliveredQuantity><cac:Item><cbc:Name>Termal Etiket Yazıcı</cbc:Name></cac:Item></cac:DespatchLine>
+</DespatchAdvice>

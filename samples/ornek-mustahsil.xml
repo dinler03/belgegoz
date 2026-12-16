@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+            xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+            xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>TR1.2</cbc:CustomizationID>
+  <cbc:ProfileID>EARSIVBELGE</cbc:ProfileID>
+  <cbc:ID>MUS2026000000005</cbc:ID>
+  <cbc:UUID>0b6f2a54-9c1e-4d7b-8a43-5d2e9f1c7a10</cbc:UUID>
+  <cbc:IssueDate>2026-11-20</cbc:IssueDate>
+  <cbc:IssueTime>09:15:00</cbc:IssueTime>
+  <cbc:CreditNoteTypeCode>MUSTAHSILMAKBUZ</cbc:CreditNoteTypeCode>
+  <cbc:Note>Yalnız: İKİ BİN DÖRT YÜZ SEKSEN TÜRK LİRASIDIR.</cbc:Note>
+  <cbc:DocumentCurrencyCode>TRY</cbc:DocumentCurrencyCode>
+  <cac:AccountingSupplierParty><cac:Party>
+    <cac:PartyIdentification><cbc:ID schemeID="VKN">9876543210</cbc:ID></cac:PartyIdentification>
+    <cac:PartyName><cbc:Name>ÖRNEK TARIM ÜRÜNLERİ SANAYİ A.Ş.</cbc:Name></cac:PartyName>
+    <cac:PostalAddress><cbc:StreetName>Hal Caddesi</cbc:StreetName><cbc:BuildingNumber>5</cbc:BuildingNumber><cbc:CitySubdivisionName>Seyhan</cbc:CitySubdivisionName><cbc:CityName>Adana</cbc:CityName><cac:Country><cbc:Name>Türkiye</cbc:Name></cac:Country></cac:PostalAddress>
+    <cac:PartyTaxScheme><cac:TaxScheme><cbc:Name>Seyhan Vergi Dairesi</cbc:Name></cac:TaxScheme></cac:PartyTaxScheme>
+  </cac:Party></cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty><cac:Party>
+    <cac:PartyIdentification><cbc:ID schemeID="TCKN">22222222220</cbc:ID></cac:PartyIdentification>
+    <cac:PostalAddress><cbc:StreetName>Çiftlik Mahallesi</cbc:StreetName><cbc:CitySubdivisionName>Ceyhan</cbc:CitySubdivisionName><cbc:CityName>Adana</cbc:CityName><cac:Country><cbc:Name>Türkiye</cbc:Name></cac:Country></cac:PostalAddress>
+    <cac:Person><cbc:FirstName>İsmail</cbc:FirstName><cbc:FamilyName>Çiftçi</cbc:FamilyName></cac:Person>
+  </cac:Party></cac:AccountingCustomerParty>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="TRY">20.00</cbc:TaxAmount>
+    <cac:TaxSubtotal><cbc:TaxableAmount currencyID="TRY">2500.00</cbc:TaxableAmount><cbc:TaxAmount currencyID="TRY">20.00</cbc:TaxAmount><cbc:Percent>0.8</cbc:Percent>
+      <cac:TaxCategory><cac:TaxScheme><cbc:Name>Gelir Vergisi Stopajı</cbc:Name><cbc:TaxTypeCode>0003</cbc:TaxTypeCode></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="TRY">2500.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="TRY">2500.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="TRY">2480.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="TRY">2480.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:CreditNoteLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:CreditedQuantity unitCode="KGM">1000</cbc:CreditedQuantity>
+    <cbc:LineExtensionAmount currencyID="TRY">2500.00</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Buğday (Ekmeklik)</cbc:Name></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="TRY">2.50</cbc:PriceAmount></cac:Price>
+  </cac:CreditNoteLine>
+</CreditNote>

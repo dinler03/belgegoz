@@ -1,0 +1,9 @@
+target/
+dist/
+__pycache__/
+
+# Gerçek belgeler yanlışlıkla depoya eklenmesin
+*.xml
+*.XML
+*.pdf
+!samples/*.xml

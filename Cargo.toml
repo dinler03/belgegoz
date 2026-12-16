@@ -1,0 +1,40 @@
+[package]
+name = "belgegoz"
+version = "0.1.0"
+edition = "2024"
+description = "BelgeGöz: e-Fatura, e-Arşiv, e-Müstahsil ve e-İrsaliye (UBL-TR) XML dosyalarını görüntüleyen ve PDF'e çeviren hafif araç"
+license = "GPL-3.0-or-later"
+authors = ["dinler03"]
+repository = "https://github.com/dinler03/belgegoz"
+readme = "README.md"
+
+[dependencies]
+eframe = { version = "0.37.0", optional = true, default-features = false, features = ["glow", "x11", "wayland"] }
+krilla = { version = "0.8.2", default-features = false, features = ["simple-text", "raster-images"] }
+qrcodegen = "1.8.0"
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg"] }
+rfd = { version = "0.18.0", optional = true }
+roxmltree = "0.21.2"
+ttf-parser = "0.25.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[features]
+gui = ["dep:eframe", "dep:rfd", "dep:image"]
+
+[lib]
+name = "belge"
+
+[[bin]]
+name = "belgegoz-cli"
+path = "src/main.rs"
+
+[[bin]]
+name = "belgegoz"
+path = "src/bin/belgegoz.rs"
+required-features = ["gui"]
