@@ -23,6 +23,7 @@ const RULE: Color32 = Color32::from_rgb(0xd3, 0xd7, 0xdd);
 /// GİB amblemindeki kırmızı: seçim ve ana eylem rengi.
 const ACCENT: Color32 = Color32::from_rgb(0xb3, 0x17, 0x1f);
 const ROW_H: f32 = 62.0;
+const PROJECT_URL: &str = env!("CARGO_PKG_REPOSITORY");
 
 /// Klasördeki (alt klasörler dahil) tüm .xml dosyaları.
 fn scan(dir: &Path, depth: u8, out: &mut Vec<PathBuf>) {
@@ -99,6 +100,7 @@ struct App {
     scroll_to_sel: bool,
     msg: Option<(bool, String)>,
     print_dir: desktop::PrintDir,
+    about: bool,
 }
 
 impl App {
@@ -335,6 +337,44 @@ impl App {
         });
     }
 
+    /// Sürüm, lisans ve proje sayfası.
+    fn about_window(&mut self, ui: &mut egui::Ui) {
+        if !self.about {
+            return;
+        }
+        let frame = egui::Frame::popup(ui.style()).inner_margin(20);
+        let modal = egui::Modal::new(egui::Id::unique("about"))
+            .frame(frame)
+            .show(ui.ctx(), |ui| {
+                ui.set_width(400.0);
+                ui.label(RichText::new(format!("{TITLE} {}", env!("CARGO_PKG_VERSION"))).size(20.0));
+                ui.label(RichText::new("Telif hakkı © 2026 dinler03").color(MUTED));
+                ui.add_space(6.0);
+                ui.label(
+                    "Özgür yazılımdır; GPL-3.0 veya sonraki bir sürümünün koşullarıyla kullanabilir, \
+                 paylaşabilir ve değiştirebilirsiniz. Hiçbir garanti verilmez.",
+                );
+                ui.add_space(6.0);
+                ui.label("Kaynak kod, lisans metinleri ve yeni sürümler:");
+                ui.label(RichText::new(PROJECT_URL.trim_start_matches("https://")).color(ACCENT));
+                ui.add_space(10.0);
+                ui.horizontal(|ui| {
+                    let open =
+                        egui::Button::new(RichText::new("Proje sayfasını aç").color(Color32::WHITE)).fill(ACCENT);
+                    if ui.add(open).clicked() {
+                        if let Err(e) = desktop::open_url(PROJECT_URL) {
+                            self.msg = Some((false, format!("Tarayıcı açılamadı: {e}")));
+                        }
+                        ui.close();
+                    }
+                    if ui.button("Kapat").clicked() {
+                        ui.close();
+                    }
+                });
+            });
+        self.about = !modal.should_close();
+    }
+
     fn page_view(&mut self, ui: &mut egui::Ui) {
         let Some(doc) = self.docs.get(self.sel) else {
             ui.vertical_centered(|ui| {
@@ -358,6 +398,11 @@ impl App {
                     .min_size(Vec2::new(160.0, 36.0));
                 if ui.add(b).clicked() {
                     self.pick_folder();
+                }
+                ui.add_space(8.0);
+                let b = egui::Button::new("Hakkında").min_size(Vec2::new(160.0, 36.0));
+                if ui.add(b).clicked() {
+                    self.about = true;
                 }
             });
             return;
@@ -619,11 +664,25 @@ impl eframe::App for App {
             egui::Panel::left("files")
                 .frame(side)
                 .default_size(330.0)
-                .show(root, |ui| self.list(ui));
+                .show(root, |ui| {
+                    egui::Panel::bottom("about-bar")
+                        .frame(egui::Frame::new().inner_margin(egui::Margin {
+                            top: 8,
+                            ..Default::default()
+                        }))
+                        .show(ui, |ui| {
+                            let size = Vec2::new(ui.available_width(), 34.0);
+                            if ui.add_sized(size, egui::Button::new("Hakkında")).clicked() {
+                                self.about = true;
+                            }
+                        });
+                    self.list(ui);
+                });
         }
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(DESK))
             .show(root, |ui| self.page_view(ui));
+        self.about_window(root);
     }
 
     /// Kapanışta yazdırma için üretilen PDF'leri siler.

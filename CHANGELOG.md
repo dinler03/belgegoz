@@ -3,6 +3,13 @@
 Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları [SemVer](https://semver.org/lang/tr/)
 kurallarını izler.
 
+## [0.1.3] - 2026-12-17
+
+### Eklenenler
+
+- "Hakkında" penceresi: sürüm, lisans ve proje sayfasının bağlantısı. Açılış ekranındaki ve belge listesinin
+  altındaki düğmeyle açılır. Bağlantı yalnızca tıklanınca tarayıcıda açılır.
+
 ## [0.1.2] - 2026-12-17
 
 Sayfa taşması ve dosya güvenliği düzeltmeleri içerir.

@@ -13,6 +13,11 @@ const PRINT_PREFIX: &str = "belgegoz-yazdir-";
 /// `&` gibi karakterler komut olarak yorumlanmaz.
 #[cfg(windows)]
 pub fn open_file(path: &Path) -> io::Result<()> {
+    open_target(std::path::absolute(path)?.as_os_str())
+}
+
+#[cfg(windows)]
+fn open_target(target: &std::ffi::OsStr) -> io::Result<()> {
     use std::ffi::c_void;
     use std::os::windows::ffi::OsStrExt;
     use std::ptr::{null, null_mut};
@@ -30,8 +35,7 @@ pub fn open_file(path: &Path) -> io::Result<()> {
     }
     const SW_SHOWNORMAL: i32 = 1;
 
-    let path = std::path::absolute(path)?;
-    let file: Vec<u16> = path.as_os_str().encode_wide().chain(Some(0)).collect();
+    let file: Vec<u16> = target.encode_wide().chain(Some(0)).collect();
     // SAFETY: `file` NUL ile biter ve çağrı boyunca yaşar; diğer işaretçiler boş bırakılabilir.
     let code = unsafe { ShellExecuteW(null_mut(), null(), file.as_ptr(), null(), null(), SW_SHOWNORMAL) };
     if code > 32 {
@@ -44,11 +48,19 @@ pub fn open_file(path: &Path) -> io::Result<()> {
 /// Dosyayı sistemin varsayılan uygulamasıyla açar.
 #[cfg(not(windows))]
 pub fn open_file(path: &Path) -> io::Result<()> {
+    open_target(std::path::absolute(path)?.as_os_str())
+}
+
+/// İnternet adresini varsayılan tarayıcıda açar. Yalnızca programın kendi sabit adresi için
+/// kullanılır; belgelerden gelen adresler buraya verilmez.
+pub fn open_url(url: &str) -> io::Result<()> {
+    open_target(url.as_ref())
+}
+
+#[cfg(not(windows))]
+fn open_target(target: &std::ffi::OsStr) -> io::Result<()> {
     let program = if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
-    std::process::Command::new(program)
-        .arg(std::path::absolute(path)?)
-        .spawn()
-        .map(drop)
+    std::process::Command::new(program).arg(target).spawn().map(drop)
 }
 
 /// Yeni bir dosya oluşturur; `path` doluysa "ad (2).uzantı", "ad (3).uzantı"... dener.
