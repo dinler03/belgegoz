@@ -97,6 +97,8 @@ Silinemeyen kopyalar (ör. görüntüleyici dosyayı açık tutuyorsa) bir günd
 - Uygulama yanıtı ve irsaliye yanıtı XML'leri görüntülenmez (klasör taramasında atlanır).
 - **Yazdır** doğrudan yazıcıya göndermez; açılan PDF görüntüleyiciden yazdırılır.
 - 50 MB'tan büyük XML dosyaları açılmaz.
+- Boru dosyaları (dosya gibi görünen, programlar arasında veri aktaran kanallar) ve aygıt dosyaları (donanımı
+  ya da sistem kaynağını dosya gibi gösteren özel dosyalar) açılmaz; yalnızca normal dosyalar okunur.
 - Yalnızca UBL 2 ad alanındaki (`urn:oasis:names:specification:ubl:schema:xsd:...`) belgeler okunur.
 
 ## Kaynaktan derleme

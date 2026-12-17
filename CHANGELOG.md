@@ -15,7 +15,11 @@ Sayfa taşması ve dosya güvenliği düzeltmeleri içerir.
 
 ### Güvenlik
 
-- 50 MB'tan büyük dosyalar ile boru ve aygıt dosyaları okunmuyor.
+- 50 MB'tan büyük dosyalar okunmuyor.
+- Boru dosyaları okunmuyor. Boru (named pipe), diskte dosya gibi görünen ama veri saklamayan, bir programın
+  yazdığını diğerine aktaran bir kanaldır; yazan yoksa okuyan program süresiz bekler ve donar.
+- Aygıt dosyaları okunmuyor. Aygıt dosyası, donanımı ya da sistem kaynağını dosya gibi gösteren özel bir
+  dosyadır; ör. Linux'taki `/dev/zero` hiç bitmeyen veri üretir ve belleği doldurur.
 - Yeni PDF adı seçilirken dosya tek adımda oluşturuluyor; araya giren bir dosya veya bağın üzerine yazılmıyor.
 - UBL 2 ad alanında olmayan XML'ler belge olarak kabul edilmiyor.
 
