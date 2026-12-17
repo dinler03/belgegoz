@@ -205,9 +205,8 @@ impl App {
                 .map(|s| s.to_string_lossy().into_owned())
                 .unwrap_or_else(|| "belge".into());
             // Aynı adlı dosyalar ve mevcut PDF'ler üzerine yazılmasın.
-            let out = desktop::free_path(dir.join(format!("{stem}.pdf")));
-            match convert::write_pdf(inv, &out) {
-                Ok(()) => ok += 1,
+            match convert::write_new_pdf(inv, &dir.join(format!("{stem}.pdf"))) {
+                Ok(_) => ok += 1,
                 Err(_) => failed += 1,
             }
         }

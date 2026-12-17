@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 dinler03
-use belge::convert::convert;
-use belge::desktop::{free_path, open_file};
+use belge::convert::{load, write_new_pdf, write_pdf};
+use belge::desktop::open_file;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -74,13 +74,22 @@ fn expand(inputs: &[PathBuf]) -> Result<Vec<PathBuf>, String> {
     Ok(files)
 }
 
-/// Yalnız `-o` ile açıkça verilen .pdf dosyasının üzerine yazılır; diğerlerinde boş bir ad seçilir.
-fn output_for(input: &Path, out: &Option<PathBuf>, multi: bool) -> PathBuf {
+/// İstenen çıktı yolu ve üzerine yazılıp yazılamayacağı: yalnız `-o` ile adı verilen .pdf yazılabilir.
+fn output_for(input: &Path, out: &Option<PathBuf>, multi: bool) -> (PathBuf, bool) {
     let name = input.with_extension("pdf");
     match out {
-        None => free_path(name),
-        Some(o) if !multi && o.extension().is_some_and(|x| x.eq_ignore_ascii_case("pdf")) => o.clone(),
-        Some(o) => free_path(o.join(name.file_name().unwrap_or_default())),
+        None => (name, false),
+        Some(o) if !multi && o.extension().is_some_and(|x| x.eq_ignore_ascii_case("pdf")) => (o.clone(), true),
+        Some(o) => (o.join(name.file_name().unwrap_or_default()), false),
+    }
+}
+
+fn convert(input: &Path, (output, overwrite): (PathBuf, bool)) -> Result<PathBuf, String> {
+    let invoice = load(input)?;
+    if overwrite {
+        write_pdf(&invoice, &output).map(|()| output)
+    } else {
+        write_new_pdf(&invoice, &output)
     }
 }
 
@@ -120,9 +129,8 @@ fn main() -> ExitCode {
     let multi = files.len() > 1;
     let mut failed = 0usize;
     for f in &files {
-        let out = output_for(f, &args.output, multi);
-        match convert(f, &out) {
-            Ok(()) => {
+        match convert(f, output_for(f, &args.output, multi)) {
+            Ok(out) => {
                 println!("{} -> {}", f.display(), out.display());
                 if args.open
                     && let Err(e) = open_file(&out)

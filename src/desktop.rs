@@ -2,6 +2,7 @@
 // Copyright (C) 2026 dinler03
 //! Masaüstü yardımcıları: PDF açma, üzerine yazmayan dosya adı, geçici yazdırma klasörü.
 
+use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -50,24 +51,27 @@ pub fn open_file(path: &Path) -> io::Result<()> {
         .map(drop)
 }
 
-/// `path` doluysa "ad (2).uzantı", "ad (3).uzantı"... biçimindeki ilk boş yolu döndürür.
-pub fn free_path(path: PathBuf) -> PathBuf {
-    let taken = |p: &Path| p.symlink_metadata().is_ok();
-    if !taken(&path) {
-        return path;
-    }
+/// Yeni bir dosya oluşturur; `path` doluysa "ad (2).uzantı", "ad (3).uzantı"... dener.
+/// Denetim ve oluşturma tek adımdır (`create_new`), araya başka bir dosya veya bağ giremez.
+pub fn create_new_file(path: &Path) -> io::Result<(File, PathBuf)> {
+    let mut candidate = path.to_path_buf();
     let mut n = 2;
     loop {
+        match File::options().write(true).create_new(true).open(&candidate) {
+            Ok(file) => return Ok((file, candidate)),
+            // Windows'ta aynı adlı bir klasör "erişim engellendi" hatası verebilir.
+            Err(e) if e.kind() != io::ErrorKind::AlreadyExists && candidate.symlink_metadata().is_err() => {
+                return Err(e);
+            }
+            Err(_) => {}
+        }
         let mut name = path.file_stem().unwrap_or_default().to_os_string();
         name.push(format!(" ({n})"));
         if let Some(ext) = path.extension() {
             name.push(".");
             name.push(ext);
         }
-        let candidate = path.with_file_name(name);
-        if !taken(&candidate) {
-            return candidate;
-        }
+        candidate = path.with_file_name(name);
         n += 1;
     }
 }

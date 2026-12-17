@@ -101,7 +101,15 @@ pub fn qr_json(inv: &Invoice) -> String {
         add("odenecek", &t.payable);
     }
 
-    let esc = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
+    let esc = |s: &str| -> String {
+        s.chars()
+            .map(|c| match c {
+                '"' | '\\' => format!("\\{c}"),
+                c if c.is_control() => format!("\\u{:04x}", u32::from(c)),
+                c => c.to_string(),
+            })
+            .collect()
+    };
     let body: Vec<String> = f
         .iter()
         .map(|(k, v)| format!("\"{}\":\"{}\"", esc(k), esc(v)))
@@ -112,6 +120,14 @@ pub fn qr_json(inv: &Invoice) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn control_characters_are_escaped() {
+        let xml = include_str!("../samples/ornek-fatura.xml").replace("ABC2026000000001", "A\n\tB");
+        let q = qr_json(&crate::parser::parse(&xml).unwrap());
+        assert!(!q.chars().any(char::is_control), "{q:?}");
+        assert!(q.contains(r#""no":"A\u000a\u0009B""#), "{q}");
+    }
 
     #[test]
     fn efatura_qr_fields() {

@@ -1,6 +1,6 @@
 [package]
 name = "belgegoz"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "BelgeGöz: e-Fatura, e-Arşiv, e-Müstahsil ve e-İrsaliye (UBL-TR) XML dosyalarını görüntüleyen ve PDF'e çeviren hafif araç"
 license = "GPL-3.0-or-later"

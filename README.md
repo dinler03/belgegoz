@@ -96,6 +96,8 @@ Silinemeyen kopyalar (ör. görüntüleyici dosyayı açık tutuyorsa) bir günd
 - Elektronik imza doğrulanmaz.
 - Uygulama yanıtı ve irsaliye yanıtı XML'leri görüntülenmez (klasör taramasında atlanır).
 - **Yazdır** doğrudan yazıcıya göndermez; açılan PDF görüntüleyiciden yazdırılır.
+- 50 MB'tan büyük XML dosyaları açılmaz.
+- Yalnızca UBL 2 ad alanındaki (`urn:oasis:names:specification:ubl:schema:xsd:...`) belgeler okunur.
 
 ## Kaynaktan derleme
 

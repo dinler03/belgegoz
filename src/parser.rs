@@ -40,16 +40,21 @@ fn txt(n: N, p: &[&str]) -> String {
     path(n, p).map(own_text).unwrap_or_default()
 }
 
-/// Belgenin kök elemanını ve türünü bulur (zarf içinde de olabilir).
+const UBL_NS: &str = "urn:oasis:names:specification:ubl:schema:xsd:";
+
+/// Belgenin kök elemanını ve türünü bulur (zarf içinde de olabilir). Elemanın UBL 2 ad alanında
+/// olması gerekir: ör. `Invoice` için `...:xsd:Invoice-2`.
 fn find_root<'a, 'i>(doc: &'a Document<'i>) -> Option<(N<'a, 'i>, DocKind)> {
-    doc.descendants()
-        .filter(|n| n.is_element())
-        .find_map(|n| match local(n) {
-            "Invoice" => Some((n, DocKind::Invoice)),
-            "CreditNote" => Some((n, DocKind::CreditNote)),
-            "DespatchAdvice" => Some((n, DocKind::Despatch)),
-            _ => None,
-        })
+    doc.descendants().filter(|n| n.is_element()).find_map(|n| {
+        let kind = match local(n) {
+            "Invoice" => DocKind::Invoice,
+            "CreditNote" => DocKind::CreditNote,
+            "DespatchAdvice" => DocKind::Despatch,
+            _ => return None,
+        };
+        let ns = n.tag_name().namespace()?.strip_prefix(UBL_NS)?;
+        (ns.strip_suffix("-2")? == local(n)).then_some((n, kind))
+    })
 }
 
 fn first_txt(n: N, names: &[&str]) -> String {
@@ -408,6 +413,23 @@ mod tests {
         assert_eq!(get("Plaka"), Some("06 ABC 123"));
         assert_eq!(get("Şoför"), Some("Ömer Yıldız (33333333330)"));
         assert_eq!(get("Taşıyıcı"), Some("HIZLI NAKLİYAT A.Ş."));
+    }
+
+    #[test]
+    fn rejects_documents_outside_ubl_namespace() {
+        for xml in [
+            "<foo><Invoice/></foo>",
+            "<Invoice xmlns=\"urn:baska\"><ID>1</ID></Invoice>",
+        ] {
+            assert_eq!(parse(xml).unwrap_err(), NOT_A_DOCUMENT, "{xml}");
+        }
+    }
+
+    #[test]
+    fn finds_ubl_document_inside_envelope() {
+        let inner = SAMPLE.split_once("?>").unwrap().1;
+        let xml = format!("<zarf><Invoice/>{inner}</zarf>");
+        assert_eq!(parse(&xml).unwrap().id, "ABC2026000000001");
     }
 
     #[test]

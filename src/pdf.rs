@@ -135,6 +135,7 @@ enum Align {
 struct Layout<'a> {
     f: &'a Fonts,
     pages: Vec<Vec<Op>>,
+    page: usize,
     y: f32,
 }
 
@@ -143,17 +144,31 @@ impl<'a> Layout<'a> {
         Self {
             f,
             pages: vec![Vec::new()],
+            page: 0,
             y: M,
         }
     }
 
     fn ops(&mut self) -> &mut Vec<Op> {
-        self.pages.last_mut().expect("en az bir sayfa var")
+        &mut self.pages[self.page]
     }
 
+    /// Sonraki sayfaya geçer; yan sütun o sayfayı açmışsa yenisi eklenmez.
     fn new_page(&mut self) {
-        self.pages.push(Vec::new());
+        self.page += 1;
+        if self.page == self.pages.len() {
+            self.pages.push(Vec::new());
+        }
         self.y = M;
+    }
+
+    /// Yan yana sütunlar aynı yerden başlayıp ayrı ayrı akabilsin diye (sayfa, y) konumu.
+    fn pos(&self) -> (usize, f32) {
+        (self.page, self.y)
+    }
+
+    fn seek(&mut self, (page, y): (usize, f32)) {
+        (self.page, self.y) = (page, y);
     }
 
     /// `top`: satırın üst kenarı. Taban çizgisi yazı boyuna göre hesaplanır.
@@ -265,12 +280,16 @@ impl<'a> Layout<'a> {
 
 // ------------------------------------------------------------------ yerleşim
 
+fn later(a: (usize, f32), b: (usize, f32)) -> (usize, f32) {
+    if a > b { a } else { b }
+}
+
 /// Satıcı/alıcı bloğu: ad kalın, altında adres ve kimlik satırları.
-fn party_block(l: &mut Layout, x: f32, top: f32, w: f32, p: &Party) -> f32 {
-    let mut y = top;
+fn party_block(l: &mut Layout, x: f32, w: f32, p: &Party) {
     for line in l.wrap(p.display_name(), true, 9.0, w) {
-        l.text(x, y, 9.0, true, INK, &line);
-        y += 11.5;
+        l.ensure(11.5);
+        l.text(x, l.y, 9.0, true, INK, &line);
+        l.y += 11.5;
     }
     let mut d: Vec<String> = p.address.clone();
     if !p.web.is_empty() {
@@ -290,11 +309,12 @@ fn party_block(l: &mut Layout, x: f32, top: f32, w: f32, p: &Party) -> f32 {
     }
     for text in d {
         for line in l.wrap(&text, false, 8.0, w) {
-            l.text(x, y, 8.0, false, INK, &line);
-            y += 10.0;
+            l.ensure(10.0);
+            l.text(x, l.y, 8.0, false, INK, &line);
+            l.y += 10.0;
         }
     }
-    y + 2.0
+    l.y += 2.0;
 }
 
 fn qr(l: &mut Layout, x: f32, y: f32, size: f32, text: &str) {
@@ -336,11 +356,15 @@ fn qr(l: &mut Layout, x: f32, y: f32, size: f32, text: &str) {
 
 /// Üst bölüm: solda gönderen, ortada GİB logosu ve belge adı, sağda karekod.
 fn header(l: &mut Layout, inv: &Invoice) {
+    let start = l.pos();
     let top = l.y;
     let left_w = 215.0;
     l.hline(M, M + left_w, top, LINE, 1.4);
-    let left_end = party_block(l, M, top + 6.0, left_w, &inv.supplier);
-    l.hline(M, M + left_w, left_end, LINE, 1.4);
+    l.y = top + 6.0;
+    party_block(l, M, left_w, &inv.supplier);
+    l.hline(M, M + left_w, l.y, LINE, 1.4);
+    let left_end = l.pos();
+    l.seek(start);
 
     let (cx, cw) = (M + left_w + 8.0, 170.0);
     let mut cy = top + 6.0;
@@ -367,17 +391,23 @@ fn header(l: &mut Layout, inv: &Invoice) {
 
     let size = 108.0;
     qr(l, M + CW - size, top, size, &gib::qr_json(inv));
-    l.y = left_end.max(cy).max(top + size) + 12.0;
+    l.seek(later(left_end, (start.0, cy.max(top + size))));
+    l.y += 12.0;
 }
 
 /// Alıcı bloğu (solda) ve belge bilgileri tablosu (sağda), altında ETTN.
 fn customer(l: &mut Layout, inv: &Invoice) {
+    l.ensure(40.0);
+    let start = l.pos();
     let top = l.y;
     let left_w = 250.0;
     l.hline(M, M + left_w, top, LINE, 1.4);
     l.text(M, top + 5.0, 9.0, true, INK, inv.customer_label());
-    let left_end = party_block(l, M, top + 17.0, left_w, &inv.customer);
-    l.hline(M, M + left_w, left_end, LINE, 1.4);
+    l.y = top + 17.0;
+    party_block(l, M, left_w, &inv.customer);
+    l.hline(M, M + left_w, l.y, LINE, 1.4);
+    let left_end = l.pos();
+    l.seek(start);
 
     let w = inv.doc_word();
     let mut rows: Vec<(String, String)> = vec![
@@ -404,28 +434,45 @@ fn customer(l: &mut Layout, inv: &Invoice) {
     rows.extend(inv.extra_info.iter().cloned());
 
     let (tx, tw, lw) = (M + CW - 232.0, 232.0, 92.0);
-    let mut y = top;
     for (label, value) in rows.iter().filter(|(_, v)| !v.trim().is_empty()) {
         let lines = l.wrap(value, false, 8.0, tw - lw - 8.0);
-        let h = lines.len() as f32 * 10.0 + 4.0;
-        l.ops().push(Op::Rect {
-            x: tx,
-            y,
-            w: tw,
-            h,
-            fill: None,
-            stroke: Some((LINE, 0.5)),
-        });
-        l.vline(tx + lw, y, y + h, LINE, 0.5);
-        l.text(tx + 4.0, y + 2.5, 8.0, true, INK, &format!("{label}:"));
-        for (i, line) in lines.iter().enumerate() {
-            l.text(tx + lw + 4.0, y + 2.5 + i as f32 * 10.0, 8.0, false, INK, line);
+        let mut rest = &lines[..];
+        let mut label = format!("{label}:");
+        while !rest.is_empty() {
+            // Sayfaya sığabilen satır bölünmez; daha uzunu parçalara ayrılır.
+            l.ensure((rest.len() as f32 * 10.0 + 4.0).min(BOTTOM - M));
+            let fit = if l.y + rest.len() as f32 * 10.0 + 4.0 <= BOTTOM {
+                rest.len()
+            } else {
+                (((BOTTOM - l.y - 4.0) / 10.0) as usize).clamp(1, rest.len())
+            };
+            let (now, after) = rest.split_at(fit);
+            let (y, h) = (l.y, now.len() as f32 * 10.0 + 4.0);
+            l.ops().push(Op::Rect {
+                x: tx,
+                y,
+                w: tw,
+                h,
+                fill: None,
+                stroke: Some((LINE, 0.5)),
+            });
+            l.vline(tx + lw, y, y + h, LINE, 0.5);
+            l.text(tx + 4.0, y + 2.5, 8.0, true, INK, &std::mem::take(&mut label));
+            for (i, line) in now.iter().enumerate() {
+                l.text(tx + lw + 4.0, y + 2.5 + i as f32 * 10.0, 8.0, false, INK, line);
+            }
+            l.y += h;
+            rest = after;
+            if !rest.is_empty() {
+                l.new_page();
+            }
         }
-        y += h;
     }
 
-    l.y = left_end.max(y) + 8.0;
+    l.seek(later(left_end, l.pos()));
+    l.y += 8.0;
     if !inv.uuid.is_empty() {
+        l.ensure(15.0);
         l.text(M, l.y, 8.5, true, INK, "ETTN:");
         l.text(M + 32.0, l.y, 8.5, false, INK, &inv.uuid);
         l.y += 15.0;
@@ -489,6 +536,8 @@ fn columns(inv: &Invoice) -> Vec<Col> {
 }
 
 const PAD: f32 = 2.5;
+/// Sütun başlıkları en çok üç satıra kırılır.
+const TABLE_HEADER_MAX: f32 = 32.0;
 
 fn table_header(l: &mut Layout, cols: &[Col]) {
     let size = 7.0;
@@ -544,6 +593,7 @@ fn one(s: String, bold: bool) -> Vec<Seg> {
 fn lines_table(l: &mut Layout, inv: &Invoice) {
     let cur = &inv.currency;
     let cols = columns(inv);
+    l.ensure(TABLE_HEADER_MAX + 15.0);
     table_header(l, &cols);
 
     for line in &inv.lines {
@@ -623,32 +673,60 @@ fn lines_table(l: &mut Layout, inv: &Invoice) {
             });
         }
 
-        let row_h = cells
-            .iter()
-            .map(|segs| segs.iter().map(|s| s.1 * 1.3).sum::<f32>())
-            .fold(0.0, f32::max)
-            + 2.0 * PAD;
-        if l.ensure(row_h) {
+        // Bir sayfaya sığmayacak kadar yüksek satır parçalara bölünür.
+        while row_height(&cells) > BOTTOM - M - TABLE_HEADER_MAX {
+            if BOTTOM - l.y < 30.0 {
+                l.new_page();
+                table_header(l, &cols);
+            }
+            let avail = BOTTOM - l.y - 2.0 * PAD;
+            let part: Vec<Vec<Seg>> = cells
+                .iter_mut()
+                .map(|segs| {
+                    let mut h = 0.0;
+                    let fit = segs.iter().take_while(|s| {
+                        h += s.1 * 1.3;
+                        h <= avail
+                    });
+                    let n = fit.count().max(usize::from(!segs.is_empty()));
+                    segs.drain(..n).collect()
+                })
+                .collect();
+            table_row(l, &cols, &part);
+        }
+        if l.ensure(row_height(&cells)) {
             table_header(l, &cols);
         }
-        let y = l.y;
-        let mut x = M;
-        for (i, c) in cols.iter().enumerate() {
-            l.vline(x, y, y + row_h, LINE, if i == 0 { 0.6 } else { 0.4 });
-            let mut ty = y + PAD;
-            for (s, size, bold, color) in &cells[i] {
-                let avail = c.w - 2.0 * PAD;
-                let tw = l.f.get(*bold).width(s, *size);
-                let fit = if tw > avail { *size * avail / tw } else { *size };
-                l.text_aligned(x + PAD, avail, ty, fit, *bold, *color, s, c.align);
-                ty += size * 1.3;
-            }
-            x += c.w;
-        }
-        l.vline(M + CW, y, y + row_h, LINE, 0.6);
-        l.hline(M, M + CW, y + row_h, LINE, 0.5);
-        l.y = y + row_h;
+        table_row(l, &cols, &cells);
     }
+}
+
+fn row_height(cells: &[Vec<Seg>]) -> f32 {
+    cells
+        .iter()
+        .map(|segs| segs.iter().map(|s| s.1 * 1.3).sum::<f32>())
+        .fold(0.0, f32::max)
+        + 2.0 * PAD
+}
+
+fn table_row(l: &mut Layout, cols: &[Col], cells: &[Vec<Seg>]) {
+    let (y, row_h) = (l.y, row_height(cells));
+    let mut x = M;
+    for (i, c) in cols.iter().enumerate() {
+        l.vline(x, y, y + row_h, LINE, if i == 0 { 0.6 } else { 0.4 });
+        let mut ty = y + PAD;
+        for (s, size, bold, color) in &cells[i] {
+            let avail = c.w - 2.0 * PAD;
+            let tw = l.f.get(*bold).width(s, *size);
+            let fit = if tw > avail { *size * avail / tw } else { *size };
+            l.text_aligned(x + PAD, avail, ty, fit, *bold, *color, s, c.align);
+            ty += size * 1.3;
+        }
+        x += c.w;
+    }
+    l.vline(M + CW, y, y + row_h, LINE, 0.6);
+    l.hline(M, M + CW, y + row_h, LINE, 0.5);
+    l.y = y + row_h;
 }
 
 /// GİB toplam tablosu: sağa yaslı, her satırı çerçeveli.
@@ -718,8 +796,9 @@ fn totals(l: &mut Layout, inv: &Invoice) {
     let (bw, lw) = (300.0, 190.0);
     let bx = M + CW - bw;
     l.y += 8.0;
-    l.ensure(rows.len() as f32 * 14.0);
+    l.ensure((rows.len() as f32 * 14.0).min(BOTTOM - M));
     for (label, value) in &rows {
+        l.ensure(14.0);
         let y0 = l.y;
         l.ops().push(Op::Rect {
             x: bx,
@@ -934,5 +1013,74 @@ mod tests {
         assert!(start.elapsed().as_secs() < 3, "satır kırma {:?} sürdü", start.elapsed());
         assert_eq!(lines.concat(), word);
         assert!(lines.iter().all(|l| fonts.reg.width(l, 8.0) <= 100.0));
+    }
+
+    const SAMPLE: &str = include_str!("../samples/ornek-fatura.xml");
+
+    /// Örnek faturayı yerleştirir; sayfa dışında çizim olmadığını doğrulayıp bütün metni döndürür.
+    fn text_within_pages(xml: &str) -> String {
+        let pages = layout(&crate::parser::parse(xml).unwrap()).unwrap();
+        let limit = PH - M + 11.0;
+        let mut all = String::new();
+        for op in pages.iter().flatten() {
+            let bottom = match op {
+                Op::Text { y, s, .. } => {
+                    all.push_str(s);
+                    all.push(' ');
+                    *y
+                }
+                Op::Rect { y, h, .. } | Op::Image { y, h, .. } => y + h,
+                Op::Line { y1, y2, .. } => y1.max(*y2),
+            };
+            assert!(bottom <= limit, "sayfa dışında çizim: y = {bottom}");
+        }
+        all
+    }
+
+    /// `before` metninden önce `count` adet üretilmiş eleman ekler.
+    fn insert(before: &str, count: usize, element: impl Fn(usize) -> String) -> String {
+        let extra: String = (0..count).map(element).collect();
+        SAMPLE.replacen(before, &format!("{extra}{before}"), 1)
+    }
+
+    fn assert_all(text: &str, prefix: &str, count: usize) {
+        for i in 0..count {
+            assert!(text.contains(&format!("{prefix}{i}x")), "{prefix}{i}x kayboldu");
+        }
+    }
+
+    #[test]
+    fn many_despatch_refs_flow_to_next_page() {
+        let xml = insert("<cac:DespatchDocumentReference>", 80, |i| {
+            format!("<cac:DespatchDocumentReference><cbc:ID>IRS{i}x</cbc:ID></cac:DespatchDocumentReference>")
+        });
+        assert_all(&text_within_pages(&xml), "IRS", 80);
+    }
+
+    #[test]
+    fn long_party_block_flows_to_next_page() {
+        let xml = insert("<cac:PartyName>", 150, |i| {
+            format!("<cac:PartyIdentification><cbc:ID schemeID=\"KOD\">K{i}x</cbc:ID></cac:PartyIdentification>")
+        });
+        assert_all(&text_within_pages(&xml), "K", 150);
+    }
+
+    #[test]
+    fn line_taller_than_a_page_is_split() {
+        let words: String = (0..3000).map(|i| format!("s{i}x ")).collect();
+        let xml = SAMPLE.replacen("USB bağlantılı, 2 yıl garantili", &words, 1);
+        assert_all(&text_within_pages(&xml), "s", 3000);
+    }
+
+    #[test]
+    fn long_totals_and_header_value_stay_on_pages() {
+        let xml = insert("<cac:TaxSubtotal>", 80, |i| {
+            format!(
+                "<cac:TaxSubtotal><cbc:TaxAmount>1</cbc:TaxAmount><cac:TaxCategory><cac:TaxScheme><cbc:Name>V{i}x</cbc:Name></cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal>"
+            )
+        });
+        assert_all(&text_within_pages(&xml), "V", 80);
+        let id: String = (0..900).map(|i| format!("n{i}x ")).collect();
+        assert_all(&text_within_pages(&SAMPLE.replace("ABC2026000000001", &id)), "n", 900);
     }
 }

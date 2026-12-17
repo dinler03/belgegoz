@@ -3,6 +3,27 @@
 Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları [SemVer](https://semver.org/lang/tr/)
 kurallarını izler.
 
+## [0.1.2] - 2026-12-17
+
+Sayfa taşması ve dosya güvenliği düzeltmeleri içerir.
+
+### Düzeltilenler
+
+- Uzun belge bilgisi tablosu, taraf bilgisi, toplam tablosu ve kalem satırları artık sayfanın dışına
+  taşmıyor, sonraki sayfada sürüyor. Önceden ör. çok sayıda irsaliye numarası olan faturada bilgi kayboluyordu.
+- Karekod içeriğinde satır sonu gibi denetim karakterleri kaçışlanıyor.
+
+### Güvenlik
+
+- 50 MB'tan büyük dosyalar ile boru ve aygıt dosyaları okunmuyor.
+- Yeni PDF adı seçilirken dosya tek adımda oluşturuluyor; araya giren bir dosya veya bağın üzerine yazılmıyor.
+- UBL 2 ad alanında olmayan XML'ler belge olarak kabul edilmiyor.
+
+### Bilinmesi gerekenler
+
+- UBL 2 ad alanı eksik ya da farklı olan belgeler artık açılmaz.
+- Windows programları gerçek bir Windows bilgisayarda henüz denenmedi.
+
 ## [0.1.1] - 2026-12-16
 
 Güvenlik düzeltmeleri içerir; 0.1.0 kullanıyorsanız güncelleyin.
