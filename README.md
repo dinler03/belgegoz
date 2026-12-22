@@ -1,8 +1,8 @@
 # BelgeGöz
 
 <p align="center">
-  <a href="https://github.com/dinler03/belgegoz/releases/latest/download/belgegoz-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
-  <a href="https://github.com/dinler03/belgegoz/releases/latest/download/belgegoz-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.4/belgegoz-v0.1.4-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.4/belgegoz-v0.1.4-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
 </p>
 
 e-Fatura, e-Arşiv Fatura, e-İrsaliye, e-Müstahsil Makbuzu ve e-SMM (UBL-TR) XML dosyalarını GİB görünüm

@@ -9,6 +9,7 @@ Süzme ve toplamlar, mükellef seçimi ve tek PDF kaydı içerir.
 
 ### Eklenenler
 
+- README'nin başında Linux ve Windows indirme düğmeleri.
 - Belge listesinde sıralama (tarih, gönderen, tutar, belge numarası) ve aya göre süzme.
 - Ekranda görünen belgelerin matrah, KDV ve ödenecek tutar alt toplamı; para birimleri ve iadeler ayrıdır.
 - Mükellef seçimi: yalnız o mükellefin belgeleri gösterilir; alış ve satış ayrı toplanır ve süzülür.
@@ -20,7 +21,6 @@ Süzme ve toplamlar, mükellef seçimi ve tek PDF kaydı içerir.
 
 ### Değişenler
 
-- Sürüm paketlerinin dosya adında artık sürüm numarası yok; README'nin başındaki düğmeler en yeni sürümü indirir.
 - Liste süzülmüşken toplu kaydetme yalnız görünen belgeleri kaydeder.
 
 ### Düzeltilenler

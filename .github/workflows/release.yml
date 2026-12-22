@@ -13,6 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: İndirme bağlantıları
+        run: |
+          # README'deki düğmeler bu sürümün dosyalarını göstermeli; eski kaldıysa yayın durur.
+          for dosya in linux-x86_64.tar.gz windows-x86_64.zip; do
+            grep -qF "releases/download/$GITHUB_REF_NAME/belgegoz-$GITHUB_REF_NAME-$dosya" README.md
+          done
       - name: Araçlar
         run: |
           sudo apt-get update
@@ -32,9 +38,8 @@ jobs:
           cp target/release/{belgegoz,belgegoz-cli} "linux/$ad"
           cp --parents $belgeler "windows/$ad"
           cp target/x86_64-pc-windows-gnu/release/{belgegoz,belgegoz-cli}.exe "windows/$ad"
-          # Dosya adında sürüm yok: README'deki indirme bağlantıları her sürümde aynı kalır.
-          tar -czf paket/belgegoz-linux-x86_64.tar.gz -C linux "$ad"
-          (cd windows && zip -r ../paket/belgegoz-windows-x86_64.zip "$ad")
+          tar -czf "paket/$ad-linux-x86_64.tar.gz" -C linux "$ad"
+          (cd windows && zip -r "../paket/$ad-windows-x86_64.zip" "$ad")
       - name: Yayımla
         env:
           GH_TOKEN: ${{ github.token }}
