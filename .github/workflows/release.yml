@@ -48,19 +48,12 @@ jobs:
       - name: Paketle
         run: |
           # Arşivlerde yalnız program ve lisanslar bulunur; iç klasör yoktur.
-          {
-            echo "BelgeGöz ${GITHUB_REF_NAME#v}: lisanslar"
-            echo "Kaynak kod: https://github.com/dinler03/belgegoz/tree/$GITHUB_REF_NAME"
-            for dosya in LICENSE THIRD_PARTY_LICENSES.md assets/LICENSE-Liberation.txt; do
-              printf '\n\n===== %s =====\n\n' "$dosya"
-              cat "$dosya"
-            done
-          } > LISANSLAR.txt
           mkdir paket
           paketle() { # paket adı, sistem, program yolu
             ad="$1-$GITHUB_REF_NAME-$2-x86_64" program=$(basename "$3")
             mkdir -p "hazirlik/$ad"
-            cp LISANSLAR.txt "$3" "hazirlik/$ad"
+            cp "$3" "hazirlik/$ad"
+            python3 tools/lisanslar.py "$2" "$1" "$GITHUB_REF_NAME" > "hazirlik/$ad/LISANSLAR.txt"
             if [ "$2" = linux ]; then
               tar -czf "paket/$ad.tar.gz" -C "hazirlik/$ad" "$program" LISANSLAR.txt
             else

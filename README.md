@@ -1,8 +1,8 @@
 # BelgeGöz
 
 <p align="center">
-  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.5/belgegoz-v0.1.5-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
-  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.5/belgegoz-v0.1.5-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.6/belgegoz-v0.1.6-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.6/belgegoz-v0.1.6-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
 </p>
 
 e-Fatura, e-Arşiv Fatura, e-İrsaliye, e-Müstahsil Makbuzu ve e-SMM (UBL-TR) XML dosyalarını GİB görünüm
@@ -191,5 +191,5 @@ Lisans kapsamı dışındakiler:
 - GİB logoları (`assets/gib-*.jpg`, ekran resimlerinde de görünür) Gelir İdaresi Başkanlığı'na aittir.
 
 Üçüncü taraf paketlerin telif ve lisans metinleri [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
-dosyasındadır. İndirme paketlerindeki `LISANSLAR.txt` bu lisans metinlerinin tümünü içerir; derlenmiş
-programları dağıtırken onu birlikte verin.
+dosyasındadır. İndirme paketlerindeki `LISANSLAR.txt`, o programın içerdiği bileşenlerin lisans metinlerini
+taşır; derlenmiş programları dağıtırken onu birlikte verin.

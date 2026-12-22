@@ -3,6 +3,15 @@
 Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları [SemVer](https://semver.org/lang/tr/)
 kurallarını izler.
 
+## [0.1.6] - 2026-12-22
+
+Yalnız lisans dosyasında değişiklik var; programın davranışı 0.1.5 ile aynıdır.
+
+### Değişenler
+
+- `LISANSLAR.txt` sadeleşti: her pakette yalnız o programa ait bildirimler var.
+- Linux arayüzünün paketine zig lisans bildirimi eklendi.
+
 ## [0.1.5] - 2026-12-22
 
 Linux programı daha eski dağıtımlarda da açılır; indirme paketleri sadeleşti.
