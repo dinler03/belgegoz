@@ -7,6 +7,12 @@ use std::fs::File;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
+/// windows-1254'ün 0x80–0x9F aralığı; tanımsız baytlar boşluktur.
+const HIGH: [char; 32] = [
+    '€', ' ', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', ' ', ' ', ' ', ' ', '‘', '’', '“', '”', '•', '–',
+    '—', '˜', '™', 'š', '›', 'œ', ' ', ' ', 'Ÿ',
+];
+
 /// UTF-8 değilse (ör. windows-1254) Türkçe karakterleri koruyarak çözer.
 fn decode(bytes: Vec<u8>) -> String {
     match String::from_utf8(bytes) {
@@ -15,6 +21,7 @@ fn decode(bytes: Vec<u8>) -> String {
             .into_bytes()
             .into_iter()
             .map(|b| match b {
+                0x80..=0x9F => HIGH[usize::from(b - 0x80)],
                 0xD0 => 'Ğ',
                 0xDD => 'İ',
                 0xDE => 'Ş',
@@ -61,7 +68,11 @@ fn create_parent(output: &Path) -> Result<(), String> {
 
 /// PDF'i `output` yoluna yazar; dosya varsa üzerine yazar (kullanıcının seçtiği yol için).
 pub fn write_pdf(invoice: &Invoice, output: &Path) -> Result<(), String> {
-    let pdf = pdf::render(invoice)?;
+    save_pdf(&pdf::render(invoice)?, output)
+}
+
+/// Hazır PDF'i `output` yoluna yazar; dosya varsa üzerine yazar.
+pub fn save_pdf(pdf: &[u8], output: &Path) -> Result<(), String> {
     create_parent(output)?;
     std::fs::write(output, pdf).map_err(|e| format!("yazılamadı: {e}"))
 }
@@ -129,5 +140,10 @@ mod tests {
 
         assert_eq!(paths.len(), 8);
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn windows_1254_punctuation_survives() {
+        assert_eq!(decode(b"\x80 \x93a\x94 \x96 \xDE".to_vec()), "€ “a” – Ş");
     }
 }

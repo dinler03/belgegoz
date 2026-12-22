@@ -26,14 +26,15 @@ jobs:
       - name: Paketle
         run: |
           ad="belgegoz-$GITHUB_REF_NAME"
-          belgeler="LICENSE THIRD_PARTY_LICENSES.md README.md assets/LICENSE-Liberation.txt docs/ekran/arayuz.png docs/ekran/ornek-fatura.png"
+          belgeler="LICENSE THIRD_PARTY_LICENSES.md README.md assets/LICENSE-Liberation.txt docs/ekran/arayuz.png docs/ekran/ornek-fatura.png docs/indir-linux.svg docs/indir-windows.svg"
           mkdir -p "linux/$ad" "windows/$ad" paket
           cp --parents $belgeler assets/icon/icon.svg assets/icon/belgegoz.desktop "linux/$ad"
           cp target/release/{belgegoz,belgegoz-cli} "linux/$ad"
           cp --parents $belgeler "windows/$ad"
           cp target/x86_64-pc-windows-gnu/release/{belgegoz,belgegoz-cli}.exe "windows/$ad"
-          tar -czf "paket/$ad-linux-x86_64.tar.gz" -C linux "$ad"
-          (cd windows && zip -r "../paket/$ad-windows-x86_64.zip" "$ad")
+          # Dosya adında sürüm yok: README'deki indirme bağlantıları her sürümde aynı kalır.
+          tar -czf paket/belgegoz-linux-x86_64.tar.gz -C linux "$ad"
+          (cd windows && zip -r ../paket/belgegoz-windows-x86_64.zip "$ad")
       - name: Yayımla
         env:
           GH_TOKEN: ${{ github.token }}

@@ -504,7 +504,7 @@ struct Col {
 fn columns(inv: &Invoice) -> Vec<Col> {
     let prices = inv.has_prices();
     let invoice = inv.kind == DocKind::Invoice;
-    let has_disc = prices && (invoice || inv.lines.iter().any(|x| x.allowance.is_some()));
+    let has_disc = prices && (invoice || inv.lines.iter().any(|x| !x.allowances.is_empty()));
     let has_vat = prices && (invoice || inv.lines.iter().any(|x| !x.vat_amount.is_empty()));
     let has_other = prices && (invoice || inv.lines.iter().any(|x| !x.other_taxes.is_empty()));
     let col = |id, title, w, align| Col { id, title, w, align };
@@ -529,6 +529,11 @@ fn columns(inv: &Invoice) -> Vec<Col> {
     }
     if prices {
         c.push(col(ColId::Amount, "Mal Hizmet Tutarı", 62.0, Align::Right));
+    }
+    // Makbuzda kesintiler bu sütundadır; "Mal Hizmet"e yer kaldıkça genişletilir.
+    if !invoice && let Some(i) = c.iter().position(|x| x.id == ColId::OtherTax) {
+        let rest: f32 = c.iter().map(|x| x.w).sum::<f32>() - c[i].w;
+        c[i].w = (CW - rest - 140.0).clamp(50.0, 130.0);
     }
     let fixed: f32 = c.iter().map(|x| x.w).sum();
     c[1].w = CW - fixed;
@@ -636,21 +641,27 @@ fn lines_table(l: &mut Layout, inv: &Invoice) {
                     false,
                 ),
                 ColId::Price => one(money(&line.unit_price, cur), false),
-                ColId::DiscRate => one(
-                    line.allowance
-                        .as_ref()
-                        .filter(|a| !a.rate_percent.is_empty())
-                        .map(|a| format!("%{}", fmt_num(&a.rate_percent, 0, 2)))
-                        .unwrap_or_default(),
-                    false,
-                ),
-                ColId::Disc => one(
-                    line.allowance
-                        .as_ref()
-                        .map(|a| format!("{}{}", if a.is_charge { "+" } else { "" }, money(&a.amount, cur)))
-                        .unwrap_or_default(),
-                    false,
-                ),
+                // Birden çok iskonto/artırım alt alta yazılır; oran ve tutar aynı satıra gelir.
+                ColId::DiscRate => line
+                    .allowances
+                    .iter()
+                    .flat_map(|a| {
+                        let rate = if a.rate_percent.is_empty() {
+                            String::new()
+                        } else {
+                            format!("%{}", fmt_num(&a.rate_percent, 0, 2))
+                        };
+                        one(rate, false)
+                    })
+                    .collect(),
+                ColId::Disc => line
+                    .allowances
+                    .iter()
+                    .flat_map(|a| {
+                        let sign = if a.is_charge { "+" } else { "" };
+                        one(format!("{sign}{}", money(&a.amount, cur)), false)
+                    })
+                    .collect(),
                 ColId::VatPct => one(
                     if line.vat_percent.is_empty() {
                         String::new()
@@ -798,21 +809,43 @@ fn totals(l: &mut Layout, inv: &Invoice) {
     l.y += 8.0;
     l.ensure((rows.len() as f32 * 14.0).min(BOTTOM - M));
     for (label, value) in &rows {
-        l.ensure(14.0);
-        let y0 = l.y;
-        l.ops().push(Op::Rect {
-            x: bx,
-            y: y0,
-            w: bw,
-            h: 14.0,
-            fill: None,
-            stroke: Some((LINE, 0.5)),
-        });
-        l.vline(bx + lw, l.y, l.y + 14.0, LINE, 0.5);
-        let y = l.y + 3.0;
-        l.text_aligned(bx, lw - 5.0, y, 8.0, true, INK, label, Align::Right);
-        l.text_aligned(bx + lw, bw - lw - 5.0, y, 8.0, false, INK, value, Align::Right);
-        l.y += 14.0;
+        let lines = l.wrap(label, true, 8.0, lw - 10.0);
+        let mut rest = &lines[..];
+        let mut value = value.as_str();
+        while !rest.is_empty() {
+            // Uzun etiket birkaç satıra, sayfadan uzunu birkaç sayfaya bölünür.
+            l.ensure((rest.len() as f32 * 10.0 + 4.0).min(BOTTOM - M));
+            let fit = if l.y + rest.len() as f32 * 10.0 + 4.0 <= BOTTOM {
+                rest.len()
+            } else {
+                (((BOTTOM - l.y - 4.0) / 10.0) as usize).clamp(1, rest.len())
+            };
+            let (now, after) = rest.split_at(fit);
+            let (y, h) = (l.y, now.len() as f32 * 10.0 + 4.0);
+            l.ops().push(Op::Rect {
+                x: bx,
+                y,
+                w: bw,
+                h,
+                fill: None,
+                stroke: Some((LINE, 0.5)),
+            });
+            l.vline(bx + lw, y, y + h, LINE, 0.5);
+            for (i, line) in now.iter().enumerate() {
+                let top = y + 3.0 + i as f32 * 10.0;
+                l.text_aligned(bx, lw - 5.0, top, 8.0, true, INK, line, Align::Right);
+            }
+            // Sığmayan tutar tablo hücreleri gibi küçültülür.
+            let (avail, width) = (bw - lw - 10.0, l.f.reg.width(value, 8.0));
+            let size = if width > avail { 8.0 * avail / width } else { 8.0 };
+            let amount = std::mem::take(&mut value);
+            l.text_aligned(bx + lw, bw - lw - 5.0, y + 3.0, size, false, INK, amount, Align::Right);
+            l.y += h;
+            rest = after;
+            if !rest.is_empty() {
+                l.new_page();
+            }
+        }
     }
 }
 
@@ -915,13 +948,29 @@ fn stroke(c: Rgb, w: f32) -> Stroke {
 }
 
 pub fn render(inv: &Invoice) -> Result<Vec<u8>, String> {
-    let pages = layout(inv)?;
+    render_all([inv])
+}
+
+/// Belgeleri verilen sırayla tek PDF'te toplar; her belge yeni sayfadan başlar.
+pub fn render_all<'a>(invoices: impl IntoIterator<Item = &'a Invoice>) -> Result<Vec<u8>, String> {
     let fonts = Fonts {
         reg: Fnt::new(REGULAR)?,
         bold: Fnt::new(BOLD)?,
     };
     let mut doc = Document::new();
-    for ops in &pages {
+    let mut empty = true;
+    for inv in invoices {
+        add_pages(&mut doc, &fonts, &layout(inv)?)?;
+        empty = false;
+    }
+    if empty {
+        return Err("PDF'e yazılacak belge yok".into());
+    }
+    doc.finish().map_err(|e| format!("PDF oluşturulamadı: {e:?}"))
+}
+
+fn add_pages(doc: &mut Document, fonts: &Fonts, pages: &[Vec<Op>]) -> Result<(), String> {
+    for ops in pages {
         let mut page = doc.start_page_with(PageSettings::from_wh(PW, PH).ok_or("geçersiz sayfa boyutu")?);
         let mut surf = page.surface();
         for op in ops {
@@ -991,12 +1040,31 @@ pub fn render(inv: &Invoice) -> Result<Vec<u8>, String> {
         surf.finish();
         page.finish();
     }
-    doc.finish().map_err(|e| format!("PDF oluşturulamadı: {e:?}"))
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn page_count(pdf: &[u8]) -> usize {
+        const PAGE: &[u8] = b"/Type/Page";
+        pdf.windows(PAGE.len() + 1)
+            .filter(|w| w.starts_with(PAGE) && w[PAGE.len()] != b's')
+            .count()
+    }
+
+    #[test]
+    fn merged_pdf_holds_every_page_of_every_document() {
+        let parse = |x| crate::parser::parse(x).unwrap();
+        let docs = [
+            parse(include_str!("../samples/ornek-fatura.xml")),
+            parse(include_str!("../samples/ornek-irsaliye.xml")),
+        ];
+        let pages: usize = docs.iter().map(|d| layout(d).unwrap().len()).sum();
+        assert_eq!(page_count(&render_all(&docs).unwrap()), pages);
+        assert!(render_all([]).is_err(), "boş PDF üretilmemeli");
+    }
 
     #[test]
     fn long_word_is_split_quickly() {
@@ -1082,5 +1150,32 @@ mod tests {
         assert_all(&text_within_pages(&xml), "V", 80);
         let id: String = (0..900).map(|i| format!("n{i}x ")).collect();
         assert_all(&text_within_pages(&SAMPLE.replace("ABC2026000000001", &id)), "n", 900);
+    }
+
+    #[test]
+    fn long_tax_name_stays_inside_totals_box() {
+        let name = "Uzun vergi adı ".repeat(20);
+        let xml = SAMPLE.replace("<cbc:Name>KDV</cbc:Name>", &format!("<cbc:Name>{name}</cbc:Name>"));
+        let pages = layout(&crate::parser::parse(&xml).unwrap()).unwrap();
+        for op in pages.iter().flatten() {
+            if let Op::Text { x, s, .. } = op {
+                assert!(*x >= M - 0.1, "sol kenardan taşıyor: x = {x}, {s}");
+            }
+        }
+        text_within_pages(&xml);
+    }
+
+    #[test]
+    fn receipt_deductions_fit_on_one_line_each() {
+        let tax = "<cac:TaxTotal><cbc:TaxAmount>6575.80</cbc:TaxAmount><cac:TaxSubtotal><cbc:TaxAmount>6575.80</cbc:TaxAmount>\
+                   <cbc:Percent>1</cbc:Percent><cac:TaxCategory><cac:TaxScheme><cbc:Name>G.V. Stopaj Oranı</cbc:Name>\
+                   </cac:TaxScheme></cac:TaxCategory></cac:TaxSubtotal></cac:TaxTotal>";
+        let xml = include_str!("../samples/ornek-mustahsil.xml").replacen("<cac:Item>", &format!("{tax}<cac:Item>"), 1);
+        let pages = layout(&crate::parser::parse(&xml).unwrap()).unwrap();
+        let whole = pages
+            .iter()
+            .flatten()
+            .any(|op| matches!(op, Op::Text { s, .. } if s == "G.V. Stopaj Oranı (%1)=6.575,80 TL"));
+        assert!(whole, "kesinti satırı bölünmüş");
     }
 }

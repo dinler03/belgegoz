@@ -49,7 +49,7 @@ pub struct Line {
     pub unit_price: String,
     pub line_amount: String,
     /// İskonto (false) / artırım (true) bilgisi.
-    pub allowance: Option<Allowance>,
+    pub allowances: Vec<Allowance>,
     pub vat_percent: String,
     pub vat_amount: String,
     /// KDV dışı vergiler (ÖTV, ÖİV...): (ad, tutar)
@@ -121,7 +121,7 @@ pub struct Invoice {
 }
 
 impl Invoice {
-    fn is_smm(&self) -> bool {
+    pub(crate) fn is_smm(&self) -> bool {
         self.type_code.to_uppercase().contains("SERBESTMESLEK")
     }
 

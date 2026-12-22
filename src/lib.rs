@@ -7,6 +7,7 @@ pub mod convert;
 pub mod desktop;
 pub mod fmt;
 pub mod gib;
+pub mod list;
 pub mod model;
 pub mod parser;
 pub mod pdf;

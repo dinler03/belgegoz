@@ -1,10 +1,15 @@
 # BelgeGöz
 
+<p align="center">
+  <a href="https://github.com/dinler03/belgegoz/releases/latest/download/belgegoz-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/latest/download/belgegoz-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
+</p>
+
 e-Fatura, e-Arşiv Fatura, e-İrsaliye, e-Müstahsil Makbuzu ve e-SMM (UBL-TR) XML dosyalarını GİB görünüm
 düzeninde gösteren ve PDF'e çeviren hafif, hızlı bir masaüstü uygulaması. Rust ile yazılmıştır; Linux ve
 Windows (x86-64) üzerinde çalışır.
 
-![BelgeGöz arayüzü: solda belge listesi, sağda karekodlu e-Fatura görünümü](docs/ekran/arayuz.png)
+![BelgeGöz arayüzü: solda süzgeçler, belge listesi ve alış / satış toplamları, sağda karekodlu e-Fatura görünümü](docs/ekran/arayuz.png)
 
 *Ekran resimlerindeki firma, kişi ve numaraların tamamı kurgusal örnek veridir.*
 
@@ -12,8 +17,16 @@ Windows (x86-64) üzerinde çalışır.
 
 - **Klasör açma:** Bir klasördeki (alt klasörler dahil) tüm XML belgeleri listelenir.
 - **Arama:** Unvan, belge numarası, tarih veya tutara göre süzme; ok tuşlarıyla gezinme.
+- **Sıralama, dönem ve alt toplam:** Tarih, gönderen, tutar veya belge numarasına göre sıralama; aya göre
+  süzme; ekranda görünen belgelerin matrah, KDV ve ödenecek tutar toplamı. Para birimleri ve iadeler ayrı
+  toplanır, irsaliyeler toplama katılmaz.
+- **Alış / satış:** Mükellef seçilince yalnız onun belgeleri gösterilir; alış ve satış ayrı toplanır ve süzülür.
+  Açılan belgelerin hepsinde geçen tek taraf varsa mükellef kendiliğinden seçilir. Müstahsil makbuzunu
+  düzenleyen için makbuz alıştır. Nihai tüketicilerde ve yurt dışı alıcılarda kullanılan ortak kimlikler
+  (ör. 11111111111) mükellef sayılmaz.
 - **GİB düzeni:** GİB logosu, karekod, ETTN, kalem tablosu, vergi kırılımları ve toplamlar.
-- **PDF:** Tek belge veya listedeki tüm belgeleri PDF olarak kaydetme; ekrandaki sayfa PDF ile aynıdır.
+- **PDF:** Seçili belgeyi ya da listede görünen belgeleri kaydetme; toplu kayıtta hepsi **tek PDF** dosyası veya
+  ayrı ayrı dosyalar olur. Ekrandaki sayfa PDF ile aynıdır.
 - **Komut satırı:** `belgegoz-cli` ile tek dosya ya da klasör toplu dönüştürme.
 - **Çevrimdışı:** Belgeler bilgisayarınızda işlenir, internet bağlantısı gerekmez.
 
@@ -53,8 +66,11 @@ install -Dm644 assets/icon/belgegoz.desktop ~/.local/share/applications/belgegoz
 ### Arayüz
 
 1. **Klasör aç** ile belgelerinizin bulunduğu klasörü seçin (veya **Dosya aç**; sürükle-bırak da çalışır).
+   Listede belge varsa program bunların kalıp kalmayacağını sorar.
 2. Soldaki listeden belgeyi seçin. − / + / Sığdır veya Ctrl + fare tekerleği ile yakınlaştırın.
-3. **PDF kaydet**, **Tümünü PDF kaydet** veya **Yazdır** (PDF'i varsayılan görüntüleyicide açar).
+3. **PDF kaydet** (seçili belge), **Tümünü PDF kaydet** (liste süzülmüşse **Görünenleri PDF kaydet**) veya **Yazdır**
+   (PDF'i varsayılan görüntüleyicide açar). Toplu kayıtta belgeleri listedeki sırayla **tek PDF** yapabilir ya da her
+   birini ayrı kaydedebilirsiniz.
 
 Komut satırından dosya ya da klasör de verilebilir: `belgegoz faturalar/`
 
@@ -94,6 +110,7 @@ Silinemeyen kopyalar (ör. görüntüleyici dosyayı açık tutuyorsa) bir günd
 - e-Müstahsil ve e-SMM resmi örneklerle denenmedi. Bu iki belgede GİB logosu çizilmez; karekoddaki kesinti
   tutarları vergi kodu veya adından belirlenir. Resmi kullanımdan önce kontrol edin.
 - Elektronik imza doğrulanmaz.
+- Not alanına `data:...;base64,` olarak gömülen görseller (kaşe, imza, logo) gösterilmez.
 - Uygulama yanıtı ve irsaliye yanıtı XML'leri görüntülenmez (klasör taramasında atlanır).
 - **Yazdır** doğrudan yazıcıya göndermez; açılan PDF görüntüleyiciden yazdırılır.
 - 50 MB'tan büyük XML dosyaları açılmaz.
@@ -138,6 +155,7 @@ src/pdf.rs                     sayfa yerleşimi ve PDF yazımı
 src/gib.rs                     karekod içeriği ve GİB logoları
 src/fmt.rs, src/convert.rs     Türkçe biçimlendirme, dönüşüm yardımcıları
 src/desktop.rs                 PDF açma, dosya adları, geçici yazdırma klasörü
+src/list.rs                    liste sıralama, dönem ve alt toplamlar
 src/main.rs                    komut satırı aracı
 src/bin/belgegoz.rs            arayüz
 build.rs                       Windows .exe ikonu

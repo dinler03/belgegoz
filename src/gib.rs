@@ -12,7 +12,7 @@ pub fn logo(inv: &Invoice) -> Option<&'static [u8]> {
     }
 }
 
-fn tax_id(p: &Party) -> &str {
+pub(crate) fn tax_id(p: &Party) -> &str {
     p.ids
         .iter()
         .find(|(s, _)| s == "VKN" || s == "TCKN")
@@ -20,15 +20,21 @@ fn tax_id(p: &Party) -> &str {
         .unwrap_or("")
 }
 
-fn num(s: &str) -> f64 {
-    s.trim().parse().unwrap_or(0.0)
+/// Okunamayan tutar None olur; karekoda 0 diye yazılmaz.
+fn num(s: &str) -> Option<f64> {
+    crate::list::parse_amount(s).map(|micro| micro as f64 / 1e6)
 }
 
-fn sum<'a>(it: impl Iterator<Item = &'a TaxSub>) -> f64 {
-    it.map(|t| num(&t.amount)).sum()
+/// Tutarlardan biri okunamazsa toplam da None olur.
+fn sum<'a>(mut it: impl Iterator<Item = &'a TaxSub>) -> Option<f64> {
+    it.try_fold(0.0, |total, t| Some(total + num(&t.amount)?))
 }
 
-fn is_vat(t: &TaxSub) -> bool {
+fn money(v: Option<f64>) -> String {
+    v.map(|v| format!("{v:.2}")).unwrap_or_default()
+}
+
+pub(crate) fn is_vat(t: &TaxSub) -> bool {
     t.code == "0015" || t.name.to_uppercase().starts_with("KDV")
 }
 
@@ -62,13 +68,13 @@ pub fn qr_json(inv: &Invoice) -> String {
         add("parabirimi", &inv.currency);
         for (k, v) in [
             ("brutucret", gross),
-            ("tahsilkdv", vat - held),
+            ("tahsilkdv", vat.zip(held).map(|(v, h)| v - h)),
             ("kdvtevkifat", held),
             ("gvstopaj", stopaj),
             ("kdvtutari", vat),
-            ("netucret", gross - stopaj),
+            ("netucret", gross.zip(stopaj).map(|(g, s)| g - s)),
         ] {
-            add(k, &format!("{v:.2}"));
+            add(k, &money(v));
         }
         add("tahsilat", &t.payable);
     } else if inv.kind == DocKind::CreditNote {
@@ -86,7 +92,7 @@ pub fn qr_json(inv: &Invoice) -> String {
             ("borsatescilucreti", &["BORSA"][..]),
             ("sgkprimkesintisi", &["SGK", "BAĞ"][..]),
         ] {
-            add(k, &format!("{:.2}", by(keys)));
+            add(k, &money(by(keys)));
         }
         add("odenecek", &t.payable);
     } else {
@@ -143,5 +149,18 @@ mod tests {
         ] {
             assert!(q.contains(part), "{part} yok: {q}");
         }
+    }
+
+    #[test]
+    fn unreadable_amount_is_not_reported_as_zero() {
+        let xml = include_str!("../samples/ornek-mustahsil.xml");
+        let ok = qr_json(&crate::parser::parse(xml).unwrap());
+        assert!(!ok.contains(r#""gvstopaj":"""#), "{ok}");
+        // Belgede olmayan kesinti "-0.00" değil "0.00" yazılır.
+        assert!(ok.contains(r#""merafonu":"0.00""#), "{ok}");
+        let mut inv = crate::parser::parse(xml).unwrap();
+        inv.tax_subtotals[0].amount = "12,50".into();
+        let q = qr_json(&inv);
+        assert!(q.contains(r#""gvstopaj":"""#), "{q}");
     }
 }

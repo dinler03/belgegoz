@@ -141,7 +141,10 @@ pub fn parse(xml: &str) -> Result<Invoice, String> {
         ..Default::default()
     };
 
-    inv.notes = children(root, "Note").map(own_text).filter(|s| !s.is_empty()).collect();
+    inv.notes = children(root, "Note")
+        .map(|n| strip_embedded(&own_text(n)))
+        .filter(|s| !s.is_empty())
+        .collect();
 
     if let Some(o) = child(root, "OrderReference") {
         inv.order_ref = Some((txt(o, &["ID"]), txt(o, &["IssueDate"])));
@@ -227,6 +230,63 @@ pub fn parse(xml: &str) -> Result<Invoice, String> {
         .map(parse_line)
         .collect();
     Ok(inv)
+}
+
+/// `data:...;base64,...` parçasının yeri; bir etiketin içindeyse etiketin tamamı.
+fn embedded_span(s: &str) -> Option<(usize, usize)> {
+    let base64 = |c: char| c.is_ascii_alphanumeric() || matches!(c, '+' | '/' | '=');
+    for (start, _) in s.match_indices("data:") {
+        let header = &s[start + 5..];
+        let Some(len) = header.find(";base64,") else { continue };
+        if header[..len].contains(char::is_whitespace) {
+            continue;
+        }
+        let mut end = start + 5 + len + ";base64,".len();
+        let mut width = None;
+        loop {
+            let rest = &s[end..];
+            let run = rest.find(|c| !base64(c)).unwrap_or(rest.len());
+            end += run;
+            // Satırlara bölünmüş veri aynı genişlikte sürer; daha kısa olan son satırdır.
+            let width = *width.get_or_insert(run);
+            let breaks = s[end..].len() - s[end..].trim_start_matches(['\r', '\n']).len();
+            if breaks == 0 || run != width || !(40..=100).contains(&width) {
+                break;
+            }
+            end += breaks;
+        }
+        if let Some(open) = s[..start].rfind('<')
+            && !s[open..start].contains('>')
+        {
+            let close = s[end..].find('>').map_or(s.len(), |i| end + i + 1);
+            return Some((open, close));
+        }
+        return Some((start, end));
+    }
+    None
+}
+
+/// Bazı entegratörler görselleri (kaşe, imza, logo) not içine `data:` adresi olarak koyar.
+/// Yalnız bu veri çıkarılır; notun yazılı kısmı kalır.
+fn strip_embedded(note: &str) -> String {
+    let mut s = note.to_string();
+    let mut removed = false;
+    while let Some((start, mut end)) = embedded_span(&s) {
+        if s[..start].ends_with(' ') && s[end..].starts_with(' ') {
+            end += 1;
+        }
+        s.replace_range(start..end, "");
+        removed = true;
+    }
+    if !removed {
+        return s;
+    }
+    let s = s.trim();
+    // Geriye yalnız "#GORSEL:" gibi bir etiket kaldıysa not boştur.
+    if s.starts_with('#') && !s.contains(char::is_whitespace) {
+        return String::new();
+    }
+    s.to_string()
 }
 
 fn parse_tax_subtotals(total: N) -> Vec<TaxSub> {
@@ -333,7 +393,7 @@ fn parse_line(n: N) -> Line {
         description: txt(n, &["Item", "Description"]),
         seller_code: txt(n, &["Item", "SellersItemIdentification", "ID"]),
         buyer_code: txt(n, &["Item", "BuyersItemIdentification", "ID"]),
-        note: txt(n, &["Note"]),
+        note: strip_embedded(&txt(n, &["Note"])),
         qty: qty_node.map(own_text).unwrap_or_default(),
         unit_code: qty_node.and_then(|q| q.attribute("unitCode")).unwrap_or("").to_string(),
         unit_price: txt(n, &["Price", "PriceAmount"]),
@@ -341,14 +401,14 @@ fn parse_line(n: N) -> Line {
         ..Default::default()
     };
 
-    if let Some(ac) = children(n, "AllowanceCharge").next() {
+    for ac in children(n, "AllowanceCharge") {
         let is_charge = txt(ac, &["ChargeIndicator"]).eq_ignore_ascii_case("true");
         let mult = txt(ac, &["MultiplierFactorNumeric"]);
         let rate = mult
             .parse::<f64>()
             .map(|m| format!("{:.4}", m * 100.0))
             .unwrap_or_default();
-        line.allowance = Some(Allowance {
+        line.allowances.push(Allowance {
             is_charge,
             rate_percent: rate,
             amount: txt(ac, &["Amount"]),
@@ -389,7 +449,7 @@ mod tests {
         assert_eq!(inv.customer.display_name(), "Güler Şahin");
         assert_eq!(inv.totals.payable, "1252.00");
         assert_eq!(inv.lines[0].vat_percent, "20");
-        assert!(inv.lines[1].allowance.is_some());
+        assert_eq!(inv.lines[1].allowances.len(), 1);
     }
 
     #[test]
@@ -436,5 +496,55 @@ mod tests {
     fn rejects_non_invoice() {
         assert!(parse("<a><b/></a>").is_err());
         assert!(parse("not xml").is_err());
+    }
+
+    #[test]
+    fn keeps_every_allowance_on_a_line() {
+        let extra = "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator>\
+                     <cbc:Amount>7.00</cbc:Amount></cac:AllowanceCharge>";
+        let xml = SAMPLE.replacen("<cac:AllowanceCharge>", &format!("{extra}<cac:AllowanceCharge>"), 1);
+        let amounts: Vec<String> = parse(&xml).unwrap().lines[1]
+            .allowances
+            .iter()
+            .map(|a| a.amount.clone())
+            .collect();
+        assert_eq!(amounts, ["7.00", "40.00"]);
+    }
+
+    #[test]
+    fn text_around_embedded_data_is_kept() {
+        let wrapped = format!("{}\n{}\nQUJD", "A".repeat(76), "B".repeat(76));
+        for (note, expected) in [
+            (
+                "Ödeme 30 gün data:image/png;base64,iVBOR+w0/KGg= içindedir",
+                "Ödeme 30 gün içindedir".to_string(),
+            ),
+            (
+                "Ödeme: 30 gün <img src=\"data:image/png;base64,iVBOR\" alt=\"\">",
+                "Ödeme: 30 gün".to_string(),
+            ),
+            ("#GORSEL:data:image/jpeg;base64,/9j/4AAQ", String::new()),
+            (&format!("Kaşe data:image/png;base64,{wrapped}"), "Kaşe".to_string()),
+            (
+                &format!("Kaşe data:image/png;base64,{0}\r\n{0}\r\nQUJD", "C".repeat(60)),
+                "Kaşe".to_string(),
+            ),
+            (
+                "data: alanı ve ;base64, sözcüğü",
+                "data: alanı ve ;base64, sözcüğü".to_string(),
+            ),
+        ] {
+            assert_eq!(strip_embedded(note), expected, "{note}");
+        }
+    }
+
+    #[test]
+    fn embedded_image_data_is_not_a_note() {
+        let notes =
+            "<cbc:Note>#GORSEL:data:image/jpeg;base64,/9j/4AAQSkZJRg</cbc:Note><cbc:Note>Teslim edildi</cbc:Note>";
+        let xml = SAMPLE.replacen("<cbc:Note>", &format!("{notes}<cbc:Note>"), 1);
+        let inv = parse(&xml).unwrap();
+        assert!(inv.notes.iter().any(|n| n == "Teslim edildi"));
+        assert!(!inv.notes.iter().any(|n| n.contains("base64")), "{:?}", inv.notes);
     }
 }
