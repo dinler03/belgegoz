@@ -1,8 +1,8 @@
 # BelgeGöz
 
 <p align="center">
-  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.4/belgegoz-v0.1.4-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
-  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.4/belgegoz-v0.1.4-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.5/belgegoz-v0.1.5-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.5/belgegoz-v0.1.5-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
 </p>
 
 e-Fatura, e-Arşiv Fatura, e-İrsaliye, e-Müstahsil Makbuzu ve e-SMM (UBL-TR) XML dosyalarını GİB görünüm
@@ -52,13 +52,17 @@ Hazır programlar deponun [Releases](../../releases) bölümündedir. İsterseni
 - **Windows:** Zip dosyasını açın, `belgegoz.exe` dosyasını çift tıklayın.
 - **Linux:** Arşivi açın ve `./belgegoz` komutunu çalıştırın. Arayüz için OpenGL, dosya seçme
   pencereleri için `xdg-desktop-portal` gerekir; masaüstü dağıtımlarında genellikle kuruludur.
+  Arayüz glibc 2.31 ve üstünü ister (ör. Pardus 21, Ubuntu 20.04, Debian 11 ve sonrası).
+- **Komut satırı aracı:** `belgegoz-cli` aynı bölümden ayrı indirilir (`belgegoz-cli-…`). Linux
+  sürümü statik derlenir, her x86-64 Linux'ta çalışır.
 
-Linux'ta uygulama menüsüne eklemek için (açtığınız arşiv klasöründe):
+Linux'ta uygulama menüsüne eklemek için (`belgegoz` dosyasını açtığınız klasörde):
 
 ```bash
 install -Dm755 belgegoz ~/.local/bin/belgegoz
-install -Dm644 assets/icon/icon.svg ~/.local/share/icons/hicolor/scalable/apps/belgegoz.svg
-install -Dm644 assets/icon/belgegoz.desktop ~/.local/share/applications/belgegoz.desktop
+mkdir -p ~/.local/share/icons/hicolor/scalable/apps ~/.local/share/applications
+wget -O ~/.local/share/icons/hicolor/scalable/apps/belgegoz.svg https://raw.githubusercontent.com/dinler03/belgegoz/main/assets/icon/icon.svg
+wget -O ~/.local/share/applications/belgegoz.desktop https://raw.githubusercontent.com/dinler03/belgegoz/main/assets/icon/belgegoz.desktop
 ```
 
 ## Kullanım
@@ -187,4 +191,5 @@ Lisans kapsamı dışındakiler:
 - GİB logoları (`assets/gib-*.jpg`, ekran resimlerinde de görünür) Gelir İdaresi Başkanlığı'na aittir.
 
 Üçüncü taraf paketlerin telif ve lisans metinleri [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
-dosyasındadır. Derlenmiş programları dağıtırken `LICENSE` ve bu dosyayı birlikte verin.
+dosyasındadır. İndirme paketlerindeki `LISANSLAR.txt` bu lisans metinlerinin tümünü içerir; derlenmiş
+programları dağıtırken onu birlikte verin.

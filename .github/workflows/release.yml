@@ -23,23 +23,54 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-mingw-w64-x86-64
-          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-gnu
+          rustup toolchain install stable --profile minimal \
+            --target x86_64-pc-windows-gnu,x86_64-unknown-linux-musl
           rustup default stable
+          # zig, arayüzü eski bir glibc sürümüne bağlayabilmek için kullanılır.
+          python3 -m venv "$RUNNER_TEMP/zig"
+          "$RUNNER_TEMP/zig/bin/pip" install ziglang==0.17.1 cargo-zigbuild==0.25.1
+          echo "$RUNNER_TEMP/zig/bin" >> "$GITHUB_PATH"
       - name: Derle
         run: |
-          cargo build --locked --release --features gui
+          # Arayüz glibc 2.31 ve üstünde açılır; komut satırı aracı statiktir, glibc istemez.
+          cargo zigbuild --locked --release --features gui --bin belgegoz --target x86_64-unknown-linux-gnu.2.31
+          cargo build --locked --release --bin belgegoz-cli --target x86_64-unknown-linux-musl
           cargo build --locked --release --features gui --target x86_64-pc-windows-gnu
+      - name: Linux uyumluluk denetimi
+        run: |
+          en_yeni=$(objdump -T target/x86_64-unknown-linux-gnu/release/belgegoz | grep -oE 'GLIBC_[0-9.]+' | sort -uV | tail -1)
+          echo "Arayüzün istediği en yeni sürüm: $en_yeni"
+          test -n "$en_yeni"
+          printf '%s\nGLIBC_2.31\n' "$en_yeni" | sort -V -C
+          if objdump -p target/x86_64-unknown-linux-musl/release/belgegoz-cli | grep -q NEEDED; then
+            echo "Komut satırı aracı statik değil"; exit 1
+          fi
       - name: Paketle
         run: |
-          ad="belgegoz-$GITHUB_REF_NAME"
-          belgeler="LICENSE THIRD_PARTY_LICENSES.md README.md assets/LICENSE-Liberation.txt docs/ekran/arayuz.png docs/ekran/ornek-fatura.png docs/indir-linux.svg docs/indir-windows.svg"
-          mkdir -p "linux/$ad" "windows/$ad" paket
-          cp --parents $belgeler assets/icon/icon.svg assets/icon/belgegoz.desktop "linux/$ad"
-          cp target/release/{belgegoz,belgegoz-cli} "linux/$ad"
-          cp --parents $belgeler "windows/$ad"
-          cp target/x86_64-pc-windows-gnu/release/{belgegoz,belgegoz-cli}.exe "windows/$ad"
-          tar -czf "paket/$ad-linux-x86_64.tar.gz" -C linux "$ad"
-          (cd windows && zip -r "../paket/$ad-windows-x86_64.zip" "$ad")
+          # Arşivlerde yalnız program ve lisanslar bulunur; iç klasör yoktur.
+          {
+            echo "BelgeGöz ${GITHUB_REF_NAME#v}: lisanslar"
+            echo "Kaynak kod: https://github.com/dinler03/belgegoz/tree/$GITHUB_REF_NAME"
+            for dosya in LICENSE THIRD_PARTY_LICENSES.md assets/LICENSE-Liberation.txt; do
+              printf '\n\n===== %s =====\n\n' "$dosya"
+              cat "$dosya"
+            done
+          } > LISANSLAR.txt
+          mkdir paket
+          paketle() { # paket adı, sistem, program yolu
+            ad="$1-$GITHUB_REF_NAME-$2-x86_64" program=$(basename "$3")
+            mkdir -p "hazirlik/$ad"
+            cp LISANSLAR.txt "$3" "hazirlik/$ad"
+            if [ "$2" = linux ]; then
+              tar -czf "paket/$ad.tar.gz" -C "hazirlik/$ad" "$program" LISANSLAR.txt
+            else
+              (cd "hazirlik/$ad" && zip "../../paket/$ad.zip" "$program" LISANSLAR.txt)
+            fi
+          }
+          paketle belgegoz linux target/x86_64-unknown-linux-gnu/release/belgegoz
+          paketle belgegoz-cli linux target/x86_64-unknown-linux-musl/release/belgegoz-cli
+          paketle belgegoz windows target/x86_64-pc-windows-gnu/release/belgegoz.exe
+          paketle belgegoz-cli windows target/x86_64-pc-windows-gnu/release/belgegoz-cli.exe
       - name: Yayımla
         env:
           GH_TOKEN: ${{ github.token }}

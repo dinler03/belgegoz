@@ -3,6 +3,17 @@
 Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları [SemVer](https://semver.org/lang/tr/)
 kurallarını izler.
 
+## [0.1.5] - 2026-12-22
+
+Linux programı daha eski dağıtımlarda da açılır; indirme paketleri sadeleşti.
+
+### Değişenler
+
+- Linux arayüzü artık glibc 2.31 ve üstünde açılır; 0.1.4 paketi glibc 2.43 istiyordu.
+- Linux komut satırı aracı statik derlenir, sistemin glibc sürümünden bağımsızdır.
+- İndirme paketlerinde yalnız program ve `LISANSLAR.txt` bulunur; arşivden iç klasör çıkmaz.
+- Komut satırı aracı `belgegoz-cli` ayrı indirilir.
+
 ## [0.1.4] - 2026-12-22
 
 Süzme ve toplamlar, mükellef seçimi ve tek PDF kaydı içerir.
