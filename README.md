@@ -1,8 +1,8 @@
 # BelgeGöz
 
 <p align="center">
-  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.6/belgegoz-v0.1.6-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
-  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.1.6/belgegoz-v0.1.6-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.2.0/belgegoz-v0.2.0-linux-x86_64.tar.gz"><img src="docs/indir-linux.svg" alt="Linux için indir" width="240" height="56"></a>
+  <a href="https://github.com/dinler03/belgegoz/releases/download/v0.2.0/belgegoz-v0.2.0-windows-x86_64.zip"><img src="docs/indir-windows.svg" alt="Windows için indir" width="240" height="56"></a>
 </p>
 
 e-Fatura, e-Arşiv Fatura, e-İrsaliye, e-Müstahsil Makbuzu ve e-SMM (UBL-TR) XML dosyalarını GİB görünüm
@@ -52,7 +52,8 @@ Hazır programlar deponun [Releases](../../releases) bölümündedir. İsterseni
 - **Windows:** Zip dosyasını açın, `belgegoz.exe` dosyasını çift tıklayın.
 - **Linux:** Arşivi açın ve `./belgegoz` komutunu çalıştırın. Arayüz için OpenGL, dosya seçme
   pencereleri için `xdg-desktop-portal` gerekir; masaüstü dağıtımlarında genellikle kuruludur.
-  Arayüz glibc 2.31 ve üstünü ister (ör. Pardus 21, Ubuntu 20.04, Debian 11 ve sonrası).
+  0.2.0'dan itibaren arayüz glibc 2.35 ve üstünü ister (ör. Pardus 23, Ubuntu 22.04,
+  Debian 12 ve sonrası).
 - **Komut satırı aracı:** `belgegoz-cli` aynı bölümden ayrı indirilir (`belgegoz-cli-…`). Linux
   sürümü statik derlenir, her x86-64 Linux'ta çalışır.
 

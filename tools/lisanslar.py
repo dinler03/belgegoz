@@ -19,8 +19,7 @@ def components(third, system, program):
     section = third[third.index("## Diğer bileşenler"):third.index("## Rust paketleri")]
     bullets = ["- " + b.strip() for b in section.split("\n- ")[1:]]
     only = {"MinGW-w64": system == "windows",
-            "musl libc'yi": system == "linux" and program == "belgegoz-cli",
-            "zig araç zinciriyle": system == "linux" and program == "belgegoz"}
+            "musl libc'yi": system == "linux" and program == "belgegoz-cli"}
     for key in only:
         if not any(key in b for b in bullets):
             sys.exit(f"THIRD_PARTY_LICENSES.md içinde '{key}' maddesi bulunamadı")

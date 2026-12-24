@@ -38,43 +38,16 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-- Linux arayüzü (`belgegoz`) zig araç zinciriyle (https://ziglang.org) bağlanır ve zig çalışma zamanı
-  yardımcılarını içerebilir. MIT lisansı:
-
-~~~~~~text
-The MIT License (Expat)
-
-Copyright (c) Zig contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-~~~~~~
-
-## Rust paketleri (209)
+## Rust paketleri (210)
 
 | Paket | Sürüm | Lisans | Kaynak |
 |---|---|---|---|
 | accesskit | 0.25.2 | MIT OR Apache-2.0 | https://github.com/AccessKit/accesskit |
 | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | https://github.com/oyvindln/adler2 |
-| ahash | 0.8.14 | MIT OR Apache-2.0 | https://github.com/tkaitchuck/ahash |
+| ahash | 0.8.17 | MIT OR Apache-2.0 | https://github.com/tkaitchuck/ahash |
 | arboard | 3.7.0 | MIT OR Apache-2.0 | https://github.com/1Password/arboard |
 | arrayref | 0.3.9 | BSD-2-Clause | https://github.com/droundy/arrayref |
-| arrayvec | 0.7.8 | MIT OR Apache-2.0 | https://github.com/bluss/arrayvec |
+| arrayvec | 0.7.9 | MIT OR Apache-2.0 | https://github.com/bluss/arrayvec |
 | as-raw-xcb-connection | 1.0.1 | MIT OR Apache-2.0 | https://github.com/psychon/as-raw-xcb-connection |
 | base64 | 0.22.1 | MIT OR Apache-2.0 | https://github.com/marshallpierce/rust-base64 |
 | bit-set | 0.10.0 | Apache-2.0 OR MIT | https://github.com/contain-rs/bit-set |
@@ -87,7 +60,7 @@ THE SOFTWARE.
 | calloop | 0.13.0 | MIT | https://github.com/Smithay/calloop |
 | calloop-wayland-source | 0.3.0 | MIT | https://github.com/smithay/calloop-wayland-source |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/cfg-if |
-| clipboard-win | 5.4.3 | BSL-1.0 | https://github.com/DoumanAsh/clipboard-win |
+| clipboard-win | 5.5.1 | BSL-1.0 | https://github.com/DoumanAsh/clipboard-win |
 | codespan-reporting | 0.13.1 | Apache-2.0 | https://github.com/brendanzab/codespan |
 | color | 0.3.3 | Apache-2.0 OR MIT | https://github.com/linebender/color |
 | color_quant | 1.1.0 | MIT | https://github.com/image-rs/color_quant.git |
@@ -98,22 +71,23 @@ THE SOFTWARE.
 | document-features | 0.2.12 | MIT OR Apache-2.0 | https://github.com/slint-ui/document-features |
 | downcast-rs | 1.2.1 | MIT/Apache-2.0 | https://github.com/marcianx/downcast-rs |
 | dpi | 0.1.2 | Apache-2.0 AND MIT | https://github.com/rust-windowing/winit |
-| ecolor | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui |
-| eframe | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/eframe |
-| egui | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui |
-| egui-wgpu | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/egui-wgpu |
-| egui-winit | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/egui-winit |
-| egui_glow | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/egui_glow |
+| ecolor | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui |
+| eframe | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/eframe |
+| egui | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui |
+| egui-wgpu | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/egui-wgpu |
+| egui-winit | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/egui-winit |
+| egui_glow | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/egui_glow |
 | either | 1.19.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/either |
-| emath | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/emath |
-| epaint | 0.37.0 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/epaint |
+| emath | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/emath |
+| epaint | 0.38.1 | MIT OR Apache-2.0 | https://github.com/emilk/egui/tree/main/crates/epaint |
 | equivalent | 1.0.3 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/equivalent |
 | errno | 0.3.15 | MIT OR Apache-2.0 | https://github.com/lambda-fairy/rust-errno |
 | error-code | 3.4.0 | BSL-1.0 | https://github.com/DoumanAsh/error-code |
 | euclid | 0.22.14 | MIT OR Apache-2.0 | https://github.com/servo/euclid |
 | fax | 0.2.7 | MIT | https://github.com/pdf-rs/fax |
 | fdeflate | 0.3.7 | MIT OR Apache-2.0 | https://github.com/image-rs/fdeflate |
-| fearless_simd | 0.4.1 | Apache-2.0 OR MIT | https://github.com/linebender/fearless_simd |
+| fearless_simd | 1.4.0 | Apache-2.0 OR MIT | https://github.com/linebender/fearless_simd |
+| fearless_simd_macros | 0.1.0 | Apache-2.0 OR MIT | https://github.com/linebender/fearless_simd |
 | fixedbitset | 0.5.9 | MIT OR Apache-2.0 | https://github.com/petgraph/fixedbitset |
 | flate2 | 1.1.11 | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs |
 | float-cmp | 0.9.0 | MIT | https://github.com/mikedilger/float-cmp |
@@ -122,9 +96,9 @@ THE SOFTWARE.
 | font-types | 0.11.3 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
 | font-types | 0.12.7 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
 | gethostname | 1.1.0 | Apache-2.0 | https://codeberg.org/swsnr/gethostname.rs.git |
-| getrandom | 0.4.3 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom |
+| getrandom | 0.4.4 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom |
 | gif | 0.14.2 | MIT OR Apache-2.0 | https://github.com/image-rs/image-gif |
-| glifo | 0.3.0 | Apache-2.0 OR MIT | https://github.com/linebender/vello |
+| glifo | 0.5.0 | Apache-2.0 OR MIT | https://github.com/linebender/vello |
 | glow | 0.17.0 | MIT OR Apache-2.0 OR Zlib | https://github.com/grovesNL/glow |
 | glutin | 0.32.3 | Apache-2.0 | https://github.com/rust-windowing/glutin |
 | glutin-winit | 0.5.0 | MIT | https://github.com/rust-windowing/glutin |
@@ -133,18 +107,18 @@ THE SOFTWARE.
 | glutin_wgl_sys | 0.6.1 | Apache-2.0 | https://github.com/rust-windowing/glutin |
 | guillotiere | 0.7.0 | MIT/Apache-2.0 | https://github.com/nical/guillotiere |
 | half | 2.7.1 | MIT OR Apache-2.0 | https://github.com/VoidStarKat/half-rs |
-| harfrust | 0.12.0 | MIT | https://github.com/harfbuzz/harfrust |
+| harfrust | 0.15.0 | MIT | https://github.com/harfbuzz/harfrust |
 | hashbrown | 0.15.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown |
 | hashbrown | 0.17.2 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown |
 | image | 0.25.10 | MIT OR Apache-2.0 | https://github.com/image-rs/image |
 | image-webp | 0.2.5 | MIT OR Apache-2.0 | https://github.com/image-rs/image-webp |
 | imagesize | 0.14.0 | MIT | https://github.com/Roughsketch/imagesize |
-| indexmap | 2.14.2 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/indexmap |
+| indexmap | 2.15.0 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/indexmap |
 | itertools | 0.15.0 | MIT OR Apache-2.0 | https://github.com/rust-itertools/itertools |
 | itoa | 1.0.19 | MIT OR Apache-2.0 | https://github.com/dtolnay/itoa |
 | krilla | 0.8.2 | MIT OR Apache-2.0 | https://github.com/LaurenzV/krilla |
-| kurbo | 0.13.1 | Apache-2.0 OR MIT | https://github.com/linebender/kurbo |
-| libc | 0.2.191 | MIT OR Apache-2.0 | https://github.com/rust-lang/libc |
+| kurbo | 0.13.2 | Apache-2.0 OR MIT | https://github.com/linebender/kurbo |
+| libc | 0.2.192 | MIT OR Apache-2.0 | https://github.com/rust-lang/libc |
 | libloading | 0.8.9 | ISC | https://github.com/nagisa/rust_libloading/ |
 | libm | 0.2.16 | MIT | https://github.com/rust-lang/compiler-builtins |
 | linebender_resource_handle | 0.1.1 | Apache-2.0 OR MIT | https://github.com/linebender/raw_resource_handle |
@@ -153,59 +127,59 @@ THE SOFTWARE.
 | litrs | 1.1.0 | MIT OR Apache-2.0 | https://github.com/LukasKalbertodt/litrs |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | log | 0.4.35 | MIT OR Apache-2.0 | https://github.com/rust-lang/log |
-| memchr | 2.8.3 | Unlicense OR MIT | https://github.com/BurntSushi/memchr |
+| memchr | 2.8.4 | Unlicense OR MIT | https://github.com/BurntSushi/memchr |
 | memmap2 | 0.9.12 | MIT OR Apache-2.0 | https://github.com/RazrFalcon/memmap2-rs |
 | miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide |
 | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 | https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide |
-| moxcms | 0.8.1 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/moxcms.git |
+| moxcms | 0.8.2 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/moxcms.git |
 | naga | 30.0.2 | MIT OR Apache-2.0 | https://github.com/gfx-rs/wgpu |
 | naga-types | 30.0.2 | MIT OR Apache-2.0 | https://github.com/gfx-rs/wgpu |
 | nohash-hasher | 0.2.0 | Apache-2.0 OR MIT | https://github.com/paritytech/nohash-hasher |
 | nom | 8.0.0 | MIT | https://github.com/rust-bakery/nom |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 | https://github.com/rust-num/num-traits |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 | https://github.com/matklad/once_cell |
-| os_pipe | 1.2.3 | MIT | https://github.com/oconnor663/os_pipe.rs |
+| os_pipe | 1.2.4 | MIT | https://github.com/oconnor663/os_pipe.rs |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | pdf-writer | 0.15.0 | MIT OR Apache-2.0 | https://github.com/typst/pdf-writer |
 | peniko | 0.6.1 | Apache-2.0 OR MIT | https://github.com/linebender/peniko |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 | https://github.com/servo/rust-url/ |
 | petgraph | 0.8.3 | MIT OR Apache-2.0 | https://github.com/petgraph/petgraph |
-| pin-project-lite | 0.2.18 | Apache-2.0 OR MIT | https://github.com/taiki-e/pin-project-lite |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT | https://github.com/taiki-e/pin-project-lite |
 | png | 0.18.1 | MIT OR Apache-2.0 | https://github.com/image-rs/image-png |
-| polling | 3.11.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/polling |
+| polling | 3.12.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/polling |
 | pollster | 1.0.3 | MIT OR Apache-2.0 | https://github.com/zesterer/pollster |
 | polycool | 0.4.0 | MIT OR Apache-2.0 | https://github.com/linebender/kurbo |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | https://github.com/dtolnay/proc-macro2 |
 | profiling | 1.0.18 | MIT OR Apache-2.0 | https://github.com/aclysma/profiling |
-| pxfm | 0.1.30 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/pxfm |
+| pxfm | 0.2.3 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/pxfm |
 | qrcodegen | 1.8.0 | MIT | https://github.com/nayuki/QR-Code-generator |
 | quick-error | 2.0.1 | MIT/Apache-2.0 | http://github.com/tailhook/quick-error |
 | quick-xml | 0.41.0 | MIT | https://github.com/tafia/quick-xml |
 | quote | 1.0.47 | MIT OR Apache-2.0 | https://github.com/dtolnay/quote |
 | raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib | https://github.com/rust-windowing/raw-window-handle |
 | read-fonts | 0.39.2 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
-| read-fonts | 0.41.0 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
+| read-fonts | 0.46.0 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
 | renderdoc-sys | 1.1.0 | MIT OR Apache-2.0 | https://github.com/ebkalderon/renderdoc-rs |
 | rfd | 0.18.0 | MIT | https://github.com/PolyMeilex/rfd |
-| roxmltree | 0.21.2 | MIT OR Apache-2.0 | https://github.com/RazrFalcon/roxmltree |
+| roxmltree | 0.21.3 | MIT OR Apache-2.0 | https://github.com/RazrFalcon/roxmltree |
 | rustc-hash | 1.1.0 | Apache-2.0/MIT | https://github.com/rust-lang-nursery/rustc-hash |
-| rustc-hash | 2.1.3 | Apache-2.0 OR MIT | https://github.com/rust-lang/rustc-hash |
+| rustc-hash | 2.1.5 | Apache-2.0 OR MIT | https://github.com/rust-lang/rustc-hash |
 | rustix | 0.38.44 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | https://github.com/bytecodealliance/rustix |
-| rustix | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | https://github.com/bytecodealliance/rustix |
+| rustix | 1.1.7 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | https://github.com/bytecodealliance/rustix |
 | rustybuzz | 0.20.1 | MIT | https://github.com/harfbuzz/rustybuzz |
 | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 | https://github.com/dtolnay/ryu |
 | scoped-tls | 1.0.1 | MIT/Apache-2.0 | https://github.com/alexcrichton/scoped-tls |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 | https://github.com/bluss/scopeguard |
 | self_cell | 1.3.0 | Apache-2.0 OR GPL-2.0-only | https://github.com/Voultapher/self_cell |
-| serde | 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde |
+| serde | 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde |
 | simd-adler32 | 0.3.10 | MIT | https://github.com/mcountryman/simd-adler32 |
-| siphasher | 1.0.4 | MIT OR Apache-2.0 | https://github.com/jedisct1/rust-siphash |
+| siphasher | 1.0.6 | MIT OR Apache-2.0 | https://github.com/jedisct1/rust-siphash |
 | skrifa | 0.42.1 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
-| skrifa | 0.44.0 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
+| skrifa | 0.49.0 | MIT OR Apache-2.0 | https://github.com/googlefonts/fontations |
 | slab | 0.4.12 | MIT | https://github.com/tokio-rs/slab |
-| smallvec | 1.16.6 | MIT OR Apache-2.0 | https://github.com/smallvec/smallvec |
+| smallvec | 1.16.7 | MIT OR Apache-2.0 | https://github.com/smallvec/smallvec |
 | smithay-client-toolkit | 0.19.2 | MIT | https://github.com/smithay/client-toolkit |
 | smol_str | 0.2.2 | MIT OR Apache-2.0 | https://github.com/rust-analyzer/smol_str |
 | stable_deref_trait | 1.2.1 | MIT OR Apache-2.0 | https://github.com/storyyeller/stable_deref_trait |
@@ -216,13 +190,13 @@ THE SOFTWARE.
 | syn | 3.0.10 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn |
 | synstructure | 0.14.0 | MIT | https://github.com/mystor/synstructure |
 | thiserror | 1.0.69 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror |
-| thiserror | 2.0.21 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror |
+| thiserror | 2.0.24 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror |
 | thiserror-impl | 1.0.69 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror |
-| thiserror-impl | 2.0.21 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror |
+| thiserror-impl | 2.0.24 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror |
 | tiff | 0.11.3 | MIT | https://github.com/image-rs/image-tiff |
 | tiny-skia-path | 0.12.0 | BSD-3-Clause | https://github.com/linebender/tiny-skia/tree/master/path |
-| tracing | 0.1.44 | MIT | https://github.com/tokio-rs/tracing |
-| tracing-core | 0.1.36 | MIT | https://github.com/tokio-rs/tracing |
+| tracing | 0.1.45 | MIT | https://github.com/tokio-rs/tracing |
+| tracing-core | 0.1.37 | MIT | https://github.com/tokio-rs/tracing |
 | tree_magic_mini | 3.2.2 | MIT | https://github.com/mbrubeck/tree_magic/ |
 | ttf-parser | 0.25.1 | MIT OR Apache-2.0 | https://github.com/harfbuzz/ttf-parser |
 | type-map | 0.5.1 | MIT/Apache-2.0 | https://github.com/kardeiz/type-map |
@@ -232,11 +206,11 @@ THE SOFTWARE.
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/dtolnay/unicode-ident |
 | unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/unicode-rs/unicode-properties |
 | unicode-script | 0.5.9 | MIT OR Apache-2.0 | https://github.com/unicode-rs/unicode-script |
-| unicode-segmentation | 1.13.3 | MIT OR Apache-2.0 | https://github.com/unicode-rs/unicode-segmentation |
+| unicode-segmentation | 1.14.0 | MIT OR Apache-2.0 | https://github.com/unicode-rs/unicode-segmentation |
 | unicode-width | 0.2.3 | MIT OR Apache-2.0 | https://github.com/unicode-rs/unicode-width |
-| uuid | 1.29.3 | Apache-2.0 OR MIT | https://github.com/uuid-rs/uuid |
-| vello_common | 0.2.0 | Apache-2.0 OR MIT | https://github.com/linebender/vello |
-| vello_cpu | 0.2.0 | Apache-2.0 OR MIT | https://github.com/linebender/vello |
+| uuid | 1.30.0 | Apache-2.0 OR MIT | https://github.com/uuid-rs/uuid |
+| vello_common | 0.4.0 | Apache-2.0 OR MIT | https://github.com/linebender/vello |
+| vello_cpu | 0.4.0 | Apache-2.0 OR MIT | https://github.com/linebender/vello |
 | wayland-backend | 0.3.17 | MIT | https://github.com/smithay/wayland-rs |
 | wayland-client | 0.31.15 | MIT | https://github.com/smithay/wayland-rs |
 | wayland-csd-frame | 0.3.0 | MIT | https://github.com/rust-windowing/wayland-csd-frame |
@@ -265,19 +239,19 @@ THE SOFTWARE.
 | x11-dl | 2.21.0 | MIT | https://github.com/AltF02/x11-rs.git |
 | x11rb | 0.13.2 | MIT OR Apache-2.0 | https://github.com/psychon/x11rb |
 | x11rb-protocol | 0.13.2 | MIT OR Apache-2.0 | https://github.com/psychon/x11rb |
-| xcursor | 0.3.11 | MIT | https://github.com/esposm03/xcursor-rs |
+| xcursor | 0.3.12 | MIT | https://github.com/esposm03/xcursor-rs |
 | xkbcommon-dl | 0.4.2 | MIT | https://github.com/rust-windowing/xkbcommon-dl |
 | xkeysym | 0.2.1 | MIT OR Apache-2.0 OR Zlib | https://github.com/notgull/xkeysym |
-| xmp-writer | 0.3.3 | MIT OR Apache-2.0 | https://github.com/typst/xmp-writer |
+| xmp-writer | 0.3.4 | MIT OR Apache-2.0 | https://github.com/typst/xmp-writer |
 | yoke | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | yoke-derive | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy |
 | zerocopy-derive | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | https://github.com/google/zerocopy |
 | zerofrom | 0.1.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | zerofrom-derive | 0.1.8 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
-| zlib-rs | 0.6.9 | Zlib | https://github.com/trifectatechfoundation/zlib-rs |
-| zune-core | 0.5.3 | MIT OR Apache-2.0 OR Zlib | https://github.com/etemesi254/zune-image |
-| zune-jpeg | 0.5.15 | MIT OR Apache-2.0 OR Zlib | https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg |
+| zlib-rs | 0.6.10 | Zlib | https://github.com/trifectatechfoundation/zlib-rs |
+| zune-core | 0.5.6 | MIT OR Apache-2.0 OR Zlib | https://github.com/etemesi254/zune-image |
+| zune-jpeg | 0.5.19 | MIT OR Apache-2.0 OR Zlib | https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg |
 
 ## Paket içinde lisans metni bulunmayanlar
 
@@ -285,15 +259,15 @@ Aşağıdaki paketler yayımlarında lisans dosyası taşımıyor. Lisans türü
 alınmıştır; standart metinler SPDX listesindedir (https://spdx.org/licenses/).
 
 - accesskit 0.25.2: MIT OR Apache-2.0 — The AccessKit contributors
-- clipboard-win 5.4.3: BSL-1.0 — Douman <douman@gmx.se>
-- ecolor 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>, Andreas Reich <reichandreas@gmx.de>
-- eframe 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-- egui 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-- egui-wgpu 0.37.0: MIT OR Apache-2.0 — Nils Hasenbanck <nils@hasenbanck.de>, embotech <opensource@embotech.com>, Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-- egui-winit 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-- egui_glow 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-- emath 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
-- epaint 0.37.0: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- clipboard-win 5.5.1: BSL-1.0 — Douman <douman@gmx.se>
+- ecolor 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>, Andreas Reich <reichandreas@gmx.de>
+- eframe 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- egui 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- egui-wgpu 0.38.1: MIT OR Apache-2.0 — Nils Hasenbanck <nils@hasenbanck.de>, embotech <opensource@embotech.com>, Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- egui-winit 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- egui_glow 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- emath 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+- epaint 0.38.1: MIT OR Apache-2.0 — Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
 - profiling 1.0.18: MIT OR Apache-2.0 — Philip Degarmo <aclysma@gmail.com>
 - qrcodegen 1.8.0: MIT — Project Nayuki
 
@@ -528,7 +502,7 @@ limitations under the License.
 
 ### adler2 2.0.1 (LICENSE-MIT)
 
-Geçerli olduğu paketler: adler2 2.0.1 (LICENSE-MIT), glow 0.17.0 (LICENSE-MIT), itoa 1.0.19 (LICENSE-MIT), linux-raw-sys 0.12.1 (LICENSE-MIT), linux-raw-sys 0.4.15 (LICENSE-MIT), once_cell 1.21.4 (LICENSE-MIT), pin-project-lite 0.2.18 (LICENSE-MIT), polling 3.11.0 (LICENSE-MIT), proc-macro2 1.0.107 (LICENSE-MIT), quote 1.0.47 (LICENSE-MIT), rustc-hash 1.1.0 (LICENSE-MIT), rustc-hash 2.1.3 (LICENSE-MIT), rustix 0.38.44 (LICENSE-MIT), rustix 1.1.6 (LICENSE-MIT), serde 1.0.229 (LICENSE-MIT), serde_core 1.0.229 (LICENSE-MIT), smol_str 0.2.2 (LICENSE-MIT), syn 2.0.119 (LICENSE-MIT), syn 3.0.10 (LICENSE-MIT), thiserror 1.0.69 (LICENSE-MIT), thiserror 2.0.21 (LICENSE-MIT), thiserror-impl 1.0.69 (LICENSE-MIT), thiserror-impl 2.0.21 (LICENSE-MIT), unicode-ident 1.0.27 (LICENSE-MIT), x11-dl 2.21.0 (LICENSE-MIT)
+Geçerli olduğu paketler: adler2 2.0.1 (LICENSE-MIT), glow 0.17.0 (LICENSE-MIT), itoa 1.0.19 (LICENSE-MIT), linux-raw-sys 0.12.1 (LICENSE-MIT), linux-raw-sys 0.4.15 (LICENSE-MIT), once_cell 1.21.4 (LICENSE-MIT), pin-project-lite 0.2.19 (LICENSE-MIT), polling 3.12.0 (LICENSE-MIT), proc-macro2 1.0.107 (LICENSE-MIT), quote 1.0.47 (LICENSE-MIT), rustc-hash 1.1.0 (LICENSE-MIT), rustc-hash 2.1.5 (LICENSE-MIT), rustix 0.38.44 (LICENSE-MIT), rustix 1.1.7 (LICENSE-MIT), serde 1.0.230 (LICENSE-MIT), serde_core 1.0.230 (LICENSE-MIT), smol_str 0.2.2 (LICENSE-MIT), syn 2.0.119 (LICENSE-MIT), syn 3.0.10 (LICENSE-MIT), thiserror 1.0.69 (LICENSE-MIT), thiserror 2.0.24 (LICENSE-MIT), thiserror-impl 1.0.69 (LICENSE-MIT), thiserror-impl 2.0.24 (LICENSE-MIT), unicode-ident 1.0.27 (LICENSE-MIT), x11-dl 2.21.0 (LICENSE-MIT)
 
 ~~~~~~text
 Permission is hereby granted, free of charge, to any
@@ -556,9 +530,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### ahash 0.8.14 (LICENSE-APACHE)
+### ahash 0.8.17 (LICENSE-APACHE)
 
-Geçerli olduğu paketler: ahash 0.8.14 (LICENSE-APACHE), arrayvec 0.7.8 (LICENSE-APACHE), base64 0.22.1 (LICENSE-APACHE), bitflags 2.13.2 (LICENSE-APACHE), bumpalo 3.20.4 (LICENSE-APACHE), cfg-if 1.0.5 (LICENSE-APACHE), either 1.19.0 (LICENSE-APACHE), equivalent 1.0.3 (LICENSE-APACHE), errno 0.3.15 (LICENSE-APACHE), euclid 0.22.14 (LICENSE-APACHE), fixedbitset 0.5.9 (LICENSE-APACHE), flate2 1.1.11 (LICENSE-APACHE), gethostname 1.1.0 (LICENSE), gif 0.14.2 (LICENSE-APACHE), glow 0.17.0 (LICENSE-APACHE), hashbrown 0.15.5 (LICENSE-APACHE), hashbrown 0.17.2 (LICENSE-APACHE), indexmap 2.14.2 (LICENSE-APACHE), itertools 0.15.0 (LICENSE-APACHE), linux-raw-sys 0.12.1 (LICENSE-APACHE), linux-raw-sys 0.4.15 (LICENSE-APACHE), lock_api 0.4.14 (LICENSE-APACHE), log 0.4.35 (LICENSE-APACHE), num-traits 0.2.19 (LICENSE-APACHE), once_cell 1.21.4 (LICENSE-APACHE), parking_lot 0.12.5 (LICENSE-APACHE), parking_lot_core 0.9.12 (LICENSE-APACHE), percent-encoding 2.3.2 (LICENSE-APACHE), petgraph 0.8.3 (LICENSE-APACHE), png 0.18.1 (LICENSE-APACHE), polling 3.11.0 (LICENSE-APACHE), pollster 1.0.3 (LICENSE-APACHE), renderdoc-sys 1.1.0 (LICENSE-APACHE), roxmltree 0.21.2 (LICENSE-APACHE), rustc-hash 1.1.0 (LICENSE-APACHE), rustix 0.38.44 (LICENSE-APACHE), rustix 1.1.6 (LICENSE-APACHE), scoped-tls 1.0.1 (LICENSE-APACHE), scopeguard 1.2.0 (LICENSE-APACHE), smallvec 1.16.6 (LICENSE-APACHE), smol_str 0.2.2 (LICENSE-APACHE), stable_deref_trait 1.2.1 (LICENSE-APACHE), ttf-parser 0.25.1 (LICENSE-APACHE), unicode-bidi-mirroring 0.4.0 (LICENSE-APACHE), unicode-ccc 0.4.0 (LICENSE-APACHE), unicode-properties 0.1.5 (LICENSE-APACHE), unicode-segmentation 1.13.3 (LICENSE-APACHE), unicode-width 0.2.3 (LICENSE-APACHE), uuid 1.29.3 (LICENSE-APACHE), weezl 0.1.12 (LICENSE-APACHE), wl-clipboard-rs 0.9.5 (LICENSE-APACHE)
+Geçerli olduğu paketler: ahash 0.8.17 (LICENSE-APACHE), arrayvec 0.7.9 (LICENSE-APACHE), base64 0.22.1 (LICENSE-APACHE), bitflags 2.13.2 (LICENSE-APACHE), bumpalo 3.20.4 (LICENSE-APACHE), cfg-if 1.0.5 (LICENSE-APACHE), either 1.19.0 (LICENSE-APACHE), equivalent 1.0.3 (LICENSE-APACHE), errno 0.3.15 (LICENSE-APACHE), euclid 0.22.14 (LICENSE-APACHE), fixedbitset 0.5.9 (LICENSE-APACHE), flate2 1.1.11 (LICENSE-APACHE), gethostname 1.1.0 (LICENSE), gif 0.14.2 (LICENSE-APACHE), glow 0.17.0 (LICENSE-APACHE), hashbrown 0.15.5 (LICENSE-APACHE), hashbrown 0.17.2 (LICENSE-APACHE), indexmap 2.15.0 (LICENSE-APACHE), itertools 0.15.0 (LICENSE-APACHE), linux-raw-sys 0.12.1 (LICENSE-APACHE), linux-raw-sys 0.4.15 (LICENSE-APACHE), lock_api 0.4.14 (LICENSE-APACHE), log 0.4.35 (LICENSE-APACHE), num-traits 0.2.19 (LICENSE-APACHE), once_cell 1.21.4 (LICENSE-APACHE), parking_lot 0.12.5 (LICENSE-APACHE), parking_lot_core 0.9.12 (LICENSE-APACHE), percent-encoding 2.3.2 (LICENSE-APACHE), petgraph 0.8.3 (LICENSE-APACHE), png 0.18.1 (LICENSE-APACHE), polling 3.12.0 (LICENSE-APACHE), pollster 1.0.3 (LICENSE-APACHE), renderdoc-sys 1.1.0 (LICENSE-APACHE), roxmltree 0.21.3 (LICENSE-APACHE), rustc-hash 1.1.0 (LICENSE-APACHE), rustix 0.38.44 (LICENSE-APACHE), rustix 1.1.7 (LICENSE-APACHE), scoped-tls 1.0.1 (LICENSE-APACHE), scopeguard 1.2.0 (LICENSE-APACHE), smallvec 1.16.7 (LICENSE-APACHE), smol_str 0.2.2 (LICENSE-APACHE), stable_deref_trait 1.2.1 (LICENSE-APACHE), ttf-parser 0.25.1 (LICENSE-APACHE), unicode-bidi-mirroring 0.4.0 (LICENSE-APACHE), unicode-ccc 0.4.0 (LICENSE-APACHE), unicode-properties 0.1.5 (LICENSE-APACHE), unicode-segmentation 1.14.0 (LICENSE-APACHE), unicode-width 0.2.3 (LICENSE-APACHE), uuid 1.30.0 (LICENSE-APACHE), weezl 0.1.12 (LICENSE-APACHE), wl-clipboard-rs 0.9.5 (LICENSE-APACHE)
 
 ~~~~~~text
 Apache License
@@ -764,9 +738,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### ahash 0.8.14 (LICENSE-MIT)
+### ahash 0.8.17 (LICENSE-MIT)
 
-Geçerli olduğu paketler: ahash 0.8.14 (LICENSE-MIT)
+Geçerli olduğu paketler: ahash 0.8.17 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2018 Tom Kaitchuck
@@ -798,7 +772,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### arboard 3.7.0 (LICENSE-APACHE.txt)
 
-Geçerli olduğu paketler: arboard 3.7.0 (LICENSE-APACHE.txt), color 0.3.3 (LICENSE-APACHE), fdeflate 0.3.7 (LICENSE-APACHE), fearless_simd 0.4.1 (LICENSE-APACHE), half 2.7.1 (LICENSE-APACHE), image 0.25.10 (LICENSE-APACHE), image-webp 0.2.5 (LICENSE-APACHE), linebender_resource_handle 0.1.1 (LICENSE-APACHE), miniz_oxide 0.8.9 (LICENSE-APACHE.md), miniz_oxide 0.9.1 (LICENSE-APACHE.md), naga 30.0.2 (LICENSE.APACHE), naga-types 30.0.2 (LICENSE.APACHE), pin-project-lite 0.2.18 (LICENSE-APACHE), raw-window-handle 0.6.2 (LICENSE-APACHE.md), vello_common 0.2.0 (LICENSE-APACHE), vello_cpu 0.2.0 (LICENSE-APACHE), wgpu 30.0.2 (LICENSE.APACHE), wgpu-core 30.0.2 (LICENSE.APACHE), wgpu-core-deps-windows-linux-android 30.0.2 (LICENSE.APACHE), wgpu-hal 30.0.2 (LICENSE.APACHE), wgpu-naga-bridge 30.0.2 (LICENSE.APACHE), wgpu-types 30.0.2 (LICENSE.APACHE)
+Geçerli olduğu paketler: arboard 3.7.0 (LICENSE-APACHE.txt), color 0.3.3 (LICENSE-APACHE), fdeflate 0.3.7 (LICENSE-APACHE), fearless_simd 1.4.0 (LICENSE-APACHE), fearless_simd_macros 0.1.0 (LICENSE-APACHE), half 2.7.1 (LICENSE-APACHE), image 0.25.10 (LICENSE-APACHE), image-webp 0.2.5 (LICENSE-APACHE), linebender_resource_handle 0.1.1 (LICENSE-APACHE), miniz_oxide 0.8.9 (LICENSE-APACHE.md), miniz_oxide 0.9.1 (LICENSE-APACHE.md), naga 30.0.2 (LICENSE.APACHE), naga-types 30.0.2 (LICENSE.APACHE), pin-project-lite 0.2.19 (LICENSE-APACHE), raw-window-handle 0.6.2 (LICENSE-APACHE.md), vello_common 0.4.0 (LICENSE-APACHE), vello_cpu 0.4.0 (LICENSE-APACHE), wgpu 30.0.2 (LICENSE.APACHE), wgpu-core 30.0.2 (LICENSE.APACHE), wgpu-core-deps-windows-linux-android 30.0.2 (LICENSE.APACHE), wgpu-hal 30.0.2 (LICENSE.APACHE), wgpu-naga-bridge 30.0.2 (LICENSE.APACHE), wgpu-types 30.0.2 (LICENSE.APACHE)
 
 ~~~~~~text
 Apache License
@@ -1040,9 +1014,9 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### arrayvec 0.7.8 (LICENSE-MIT)
+### arrayvec 0.7.9 (LICENSE-MIT)
 
-Geçerli olduğu paketler: arrayvec 0.7.8 (LICENSE-MIT)
+Geçerli olduğu paketler: arrayvec 0.7.9 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
@@ -1074,7 +1048,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### as-raw-xcb-connection 1.0.1 (LICENSE-APACHE)
 
-Geçerli olduğu paketler: as-raw-xcb-connection 1.0.1 (LICENSE-APACHE), codespan-reporting 0.13.1 (LICENSE), kurbo 0.13.1 (LICENSE-APACHE), nohash-hasher 0.2.0 (LICENSE-APACHE), peniko 0.6.1 (LICENSE-APACHE), polycool 0.4.0 (LICENSE-APACHE), self_cell 1.3.0 (LICENSE-APACHE), siphasher 1.0.4 (LICENSE-APACHE), static_assertions 1.1.0 (LICENSE-APACHE), x11rb 0.13.2 (LICENSE-APACHE), x11rb-protocol 0.13.2 (LICENSE-APACHE), zune-core 0.5.3 (LICENSE-APACHE), zune-jpeg 0.5.15 (LICENSE-APACHE), Apache-2.0 standart metni (yukarıda lisans metni bulunmayan Apache-2.0 seçenekli paketler)
+Geçerli olduğu paketler: as-raw-xcb-connection 1.0.1 (LICENSE-APACHE), codespan-reporting 0.13.1 (LICENSE), kurbo 0.13.2 (LICENSE-APACHE), nohash-hasher 0.2.0 (LICENSE-APACHE), peniko 0.6.1 (LICENSE-APACHE), polycool 0.4.0 (LICENSE-APACHE), self_cell 1.3.0 (LICENSE-APACHE), siphasher 1.0.6 (LICENSE-APACHE), static_assertions 1.1.0 (LICENSE-APACHE), x11rb 0.13.2 (LICENSE-APACHE), x11rb-protocol 0.13.2 (LICENSE-APACHE), zune-core 0.5.6 (LICENSE-APACHE), zune-jpeg 0.5.19 (LICENSE-APACHE), Apache-2.0 standart metni (yukarıda lisans metni bulunmayan Apache-2.0 seçenekli paketler)
 
 ~~~~~~text
 Apache License
@@ -1780,7 +1754,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 
 ### byteorder-lite 0.1.0 (LICENSE-MIT)
 
-Geçerli olduğu paketler: byteorder-lite 0.1.0 (LICENSE-MIT), memchr 2.8.3 (LICENSE-MIT)
+Geçerli olduğu paketler: byteorder-lite 0.1.0 (LICENSE-MIT), memchr 2.8.4 (LICENSE-MIT)
 
 ~~~~~~text
 The MIT License (MIT)
@@ -1808,7 +1782,7 @@ THE SOFTWARE.
 
 ### byteorder-lite 0.1.0 (UNLICENSE)
 
-Geçerli olduğu paketler: byteorder-lite 0.1.0 (UNLICENSE), memchr 2.8.3 (UNLICENSE)
+Geçerli olduğu paketler: byteorder-lite 0.1.0 (UNLICENSE), memchr 2.8.4 (UNLICENSE)
 
 ~~~~~~text
 This is free and unencumbered software released into the public domain.
@@ -1923,7 +1897,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### color 0.3.3 (LICENSE-MIT)
 
-Geçerli olduğu paketler: color 0.3.3 (LICENSE-MIT), half 2.7.1 (LICENSE-MIT), linebender_resource_handle 0.1.1 (LICENSE-MIT), pdf-writer 0.15.0 (LICENSE-MIT), subsetter 0.2.6 (LICENSE-MIT), xmp-writer 0.3.3 (LICENSE-MIT)
+Geçerli olduğu paketler: color 0.3.3 (LICENSE-MIT), half 2.7.1 (LICENSE-MIT), linebender_resource_handle 0.1.1 (LICENSE-MIT), pdf-writer 0.15.0 (LICENSE-MIT), subsetter 0.2.6 (LICENSE-MIT), xmp-writer 0.3.4 (LICENSE-MIT)
 
 ~~~~~~text
 MIT License
@@ -2929,12 +2903,44 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### fearless_simd 0.4.1 (LICENSE-MIT)
+### fearless_simd 1.4.0 (LICENSE-MIT)
 
-Geçerli olduğu paketler: fearless_simd 0.4.1 (LICENSE-MIT), kurbo 0.13.1 (LICENSE-MIT), peniko 0.6.1 (LICENSE-MIT), polycool 0.4.0 (LICENSE-MIT)
+Geçerli olduğu paketler: fearless_simd 1.4.0 (LICENSE-MIT), kurbo 0.13.2 (LICENSE-MIT), peniko 0.6.1 (LICENSE-MIT), polycool 0.4.0 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2018 Raph Levien
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+~~~~~~
+
+### fearless_simd_macros 0.1.0 (LICENSE-MIT)
+
+Geçerli olduğu paketler: fearless_simd_macros 0.1.0 (LICENSE-MIT)
+
+~~~~~~text
+Copyright (c) 2026 The Fearless SIMD authors
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -3185,7 +3191,7 @@ DEALINGS IN THE SOFTWARE.
 
 ### font-types 0.12.7 (LICENSE-APACHE)
 
-Geçerli olduğu paketler: font-types 0.12.7 (LICENSE-APACHE), read-fonts 0.41.0 (LICENSE-APACHE), skrifa 0.44.0 (LICENSE-APACHE)
+Geçerli olduğu paketler: font-types 0.12.7 (LICENSE-APACHE), read-fonts 0.46.0 (LICENSE-APACHE), skrifa 0.49.0 (LICENSE-APACHE)
 
 ~~~~~~text
 Apache License
@@ -3259,7 +3265,7 @@ limitations under the License.
 
 ### font-types 0.12.7 (LICENSE-MIT)
 
-Geçerli olduğu paketler: font-types 0.12.7 (LICENSE-MIT), read-fonts 0.41.0 (LICENSE-MIT), skrifa 0.44.0 (LICENSE-MIT)
+Geçerli olduğu paketler: font-types 0.12.7 (LICENSE-MIT), read-fonts 0.46.0 (LICENSE-MIT), skrifa 0.49.0 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2019 Fontations Developers
@@ -3289,9 +3295,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### getrandom 0.4.3 (LICENSE-APACHE)
+### getrandom 0.4.4 (LICENSE-APACHE)
 
-Geçerli olduğu paketler: getrandom 0.4.3 (LICENSE-APACHE)
+Geçerli olduğu paketler: getrandom 0.4.4 (LICENSE-APACHE)
 
 ~~~~~~text
 Apache License
@@ -3497,9 +3503,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ~~~~~~
 
-### getrandom 0.4.3 (LICENSE-MIT)
+### getrandom 0.4.4 (LICENSE-MIT)
 
-Geçerli olduğu paketler: getrandom 0.4.3 (LICENSE-MIT)
+Geçerli olduğu paketler: getrandom 0.4.4 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2018-2026 The rust-random Project Developers
@@ -3558,9 +3564,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### glifo 0.3.0 (LICENSE-APACHE)
+### glifo 0.5.0 (LICENSE-APACHE)
 
-Geçerli olduğu paketler: glifo 0.3.0 (LICENSE-APACHE), itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), litrs 1.1.0 (LICENSE-APACHE), pdf-writer 0.15.0 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), rustc-hash 2.1.3 (LICENSE-APACHE), ryu 1.0.23 (LICENSE-APACHE), serde 1.0.229 (LICENSE-APACHE), serde_core 1.0.229 (LICENSE-APACHE), subsetter 0.2.6 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror 1.0.69 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), thiserror-impl 1.0.69 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE), xmp-writer 0.3.3 (LICENSE-APACHE)
+Geçerli olduğu paketler: glifo 0.5.0 (LICENSE-APACHE), itoa 1.0.19 (LICENSE-APACHE), libc 0.2.192 (LICENSE-APACHE), litrs 1.1.0 (LICENSE-APACHE), pdf-writer 0.15.0 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), rustc-hash 2.1.5 (LICENSE-APACHE), ryu 1.0.23 (LICENSE-APACHE), serde 1.0.230 (LICENSE-APACHE), serde_core 1.0.230 (LICENSE-APACHE), subsetter 0.2.6 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror 1.0.69 (LICENSE-APACHE), thiserror 2.0.24 (LICENSE-APACHE), thiserror-impl 1.0.69 (LICENSE-APACHE), thiserror-impl 2.0.24 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE), xmp-writer 0.3.4 (LICENSE-APACHE)
 
 ~~~~~~text
 Apache License
@@ -3741,9 +3747,9 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ~~~~~~
 
-### glifo 0.3.0 (LICENSE-MIT)
+### glifo 0.5.0 (LICENSE-MIT)
 
-Geçerli olduğu paketler: glifo 0.3.0 (LICENSE-MIT)
+Geçerli olduğu paketler: glifo 0.5.0 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright 2025 the Vello Authors
@@ -4076,9 +4082,9 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### harfrust 0.12.0 (LICENSE)
+### harfrust 0.15.0 (LICENSE)
 
-Geçerli olduğu paketler: harfrust 0.12.0 (LICENSE), rustybuzz 0.20.1 (LICENSE)
+Geçerli olduğu paketler: harfrust 0.15.0 (LICENSE), rustybuzz 0.20.1 (LICENSE)
 
 ~~~~~~text
 The MIT License (MIT)
@@ -4165,9 +4171,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### indexmap 2.14.2 (LICENSE-MIT)
+### indexmap 2.15.0 (LICENSE-MIT)
 
-Geçerli olduğu paketler: indexmap 2.14.2 (LICENSE-MIT)
+Geçerli olduğu paketler: indexmap 2.15.0 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2016--2017
@@ -4320,9 +4326,9 @@ For more information, please see
 http://creativecommons.org/publicdomain/zero/1.0/
 ~~~~~~
 
-### libc 0.2.191 (LICENSE-MIT)
+### libc 0.2.192 (LICENSE-MIT)
 
-Geçerli olduğu paketler: libc 0.2.191 (LICENSE-MIT)
+Geçerli olduğu paketler: libc 0.2.192 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) The Rust Project Developers
@@ -4736,9 +4742,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### memchr 2.8.3 (COPYING)
+### memchr 2.8.4 (COPYING)
 
-Geçerli olduğu paketler: memchr 2.8.3 (COPYING)
+Geçerli olduğu paketler: memchr 2.8.4 (COPYING)
 
 ~~~~~~text
 This project is dual-licensed under the Unlicense and MIT licenses.
@@ -5071,9 +5077,9 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ~~~~~~
 
-### moxcms 0.8.1 (LICENSE-APACHE.md)
+### moxcms 0.8.2 (LICENSE-APACHE.md)
 
-Geçerli olduğu paketler: moxcms 0.8.1 (LICENSE-APACHE.md), pxfm 0.1.30 (LICENSE-APACHE.md)
+Geçerli olduğu paketler: moxcms 0.8.2 (LICENSE-APACHE.md), pxfm 0.2.3 (LICENSE-APACHE.md)
 
 ~~~~~~text
 Apache License
@@ -5279,9 +5285,9 @@ Apache License
    limitations under the License.
 ~~~~~~
 
-### moxcms 0.8.1 (LICENSE.md)
+### moxcms 0.8.2 (LICENSE.md)
 
-Geçerli olduğu paketler: moxcms 0.8.1 (LICENSE.md), pxfm 0.1.30 (LICENSE.md)
+Geçerli olduğu paketler: moxcms 0.8.2 (LICENSE.md), pxfm 0.2.3 (LICENSE.md)
 
 ~~~~~~text
 Copyright (c) Radzivon Bartoshyk. All rights reserved.
@@ -5392,9 +5398,9 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### os_pipe 1.2.3 (LICENSE)
+### os_pipe 1.2.4 (LICENSE)
 
-Geçerli olduğu paketler: os_pipe 1.2.3 (LICENSE)
+Geçerli olduğu paketler: os_pipe 1.2.4 (LICENSE)
 
 ~~~~~~text
 The MIT License (MIT)
@@ -5745,9 +5751,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### roxmltree 0.21.2 (LICENSE-MIT)
+### roxmltree 0.21.3 (LICENSE-MIT)
 
-Geçerli olduğu paketler: roxmltree 0.21.2 (LICENSE-MIT)
+Geçerli olduğu paketler: roxmltree 0.21.3 (LICENSE-MIT)
 
 ~~~~~~text
 The MIT License (MIT)
@@ -5775,7 +5781,7 @@ SOFTWARE.
 
 ### rustix 0.38.44 (COPYRIGHT)
 
-Geçerli olduğu paketler: rustix 0.38.44 (COPYRIGHT), rustix 1.1.6 (COPYRIGHT)
+Geçerli olduğu paketler: rustix 0.38.44 (COPYRIGHT), rustix 1.1.7 (COPYRIGHT)
 
 ~~~~~~text
 Short version for non-lawyers:
@@ -6243,9 +6249,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### siphasher 1.0.4 (COPYING)
+### siphasher 1.0.6 (COPYING)
 
-Geçerli olduğu paketler: siphasher 1.0.4 (COPYING)
+Geçerli olduğu paketler: siphasher 1.0.6 (COPYING)
 
 ~~~~~~text
 Copyright 2012-2016 The Rust Project Developers.
@@ -6257,9 +6263,9 @@ http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
 option.
 ~~~~~~
 
-### siphasher 1.0.4 (LICENSE-MIT)
+### siphasher 1.0.6 (LICENSE-MIT)
 
-Geçerli olduğu paketler: siphasher 1.0.4 (LICENSE-MIT)
+Geçerli olduğu paketler: siphasher 1.0.6 (LICENSE-MIT)
 
 ~~~~~~text
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -6313,9 +6319,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### smallvec 1.16.6 (LICENSE-MIT)
+### smallvec 1.16.7 (LICENSE-MIT)
 
-Geçerli olduğu paketler: smallvec 1.16.6 (LICENSE-MIT)
+Geçerli olduğu paketler: smallvec 1.16.7 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2018 The Servo Project Developers
@@ -7064,9 +7070,9 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~
 
-### tracing 0.1.44 (LICENSE)
+### tracing 0.1.45 (LICENSE)
 
-Geçerli olduğu paketler: tracing 0.1.44 (LICENSE), tracing-core 0.1.36 (LICENSE)
+Geçerli olduğu paketler: tracing 0.1.45 (LICENSE), tracing-core 0.1.37 (LICENSE)
 
 ~~~~~~text
 Copyright (c) 2019 Tokio Contributors
@@ -7096,9 +7102,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### tracing-core 0.1.36 (LICENSE)
+### tracing-core 0.1.37 (LICENSE)
 
-Geçerli olduğu paketler: tracing-core 0.1.36 (LICENSE)
+Geçerli olduğu paketler: tracing-core 0.1.37 (LICENSE)
 
 ~~~~~~text
 The MIT License (MIT)
@@ -7752,7 +7758,7 @@ authorization of the copyright holder.
 
 ### unicode-properties 0.1.5 (COPYRIGHT)
 
-Geçerli olduğu paketler: unicode-properties 0.1.5 (COPYRIGHT), unicode-segmentation 1.13.3 (COPYRIGHT), unicode-width 0.2.3 (COPYRIGHT)
+Geçerli olduğu paketler: unicode-properties 0.1.5 (COPYRIGHT), unicode-segmentation 1.14.0 (COPYRIGHT), unicode-width 0.2.3 (COPYRIGHT)
 
 ~~~~~~text
 Licensed under the Apache License, Version 2.0
@@ -7766,7 +7772,7 @@ according to those terms.
 
 ### unicode-properties 0.1.5 (LICENSE-MIT)
 
-Geçerli olduğu paketler: unicode-properties 0.1.5 (LICENSE-MIT), unicode-segmentation 1.13.3 (LICENSE-MIT), unicode-width 0.2.3 (LICENSE-MIT)
+Geçerli olduğu paketler: unicode-properties 0.1.5 (LICENSE-MIT), unicode-segmentation 1.14.0 (LICENSE-MIT), unicode-width 0.2.3 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2015 The Rust Project Developers
@@ -8084,9 +8090,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### uuid 1.29.3 (LICENSE-MIT)
+### uuid 1.30.0 (LICENSE-MIT)
 
-Geçerli olduğu paketler: uuid 1.29.3 (LICENSE-MIT)
+Geçerli olduğu paketler: uuid 1.30.0 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright (c) 2014 The Rust Project Developers
@@ -8117,9 +8123,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### vello_common 0.2.0 (LICENSE-MIT)
+### vello_common 0.4.0 (LICENSE-MIT)
 
-Geçerli olduğu paketler: vello_common 0.2.0 (LICENSE-MIT), vello_cpu 0.2.0 (LICENSE-MIT)
+Geçerli olduğu paketler: vello_common 0.4.0 (LICENSE-MIT), vello_cpu 0.4.0 (LICENSE-MIT)
 
 ~~~~~~text
 Copyright 2020 the Vello Authors
@@ -8543,9 +8549,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### xcursor 0.3.11 (LICENSE)
+### xcursor 0.3.12 (LICENSE)
 
-Geçerli olduğu paketler: xcursor 0.3.11 (LICENSE)
+Geçerli olduğu paketler: xcursor 0.3.12 (LICENSE)
 
 ~~~~~~text
 MIT License
@@ -9175,9 +9181,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~
 
-### zlib-rs 0.6.9 (LICENSE)
+### zlib-rs 0.6.10 (LICENSE)
 
-Geçerli olduğu paketler: zlib-rs 0.6.9 (LICENSE)
+Geçerli olduğu paketler: zlib-rs 0.6.10 (LICENSE)
 
 ~~~~~~text
 (C) 2024 Trifecta Tech Foundation 
@@ -9201,9 +9207,9 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ~~~~~~
 
-### zune-core 0.5.3 (LICENSE-MIT)
+### zune-core 0.5.6 (LICENSE-MIT)
 
-Geçerli olduğu paketler: zune-core 0.5.3 (LICENSE-MIT), zune-jpeg 0.5.15 (LICENSE-MIT)
+Geçerli olduğu paketler: zune-core 0.5.6 (LICENSE-MIT), zune-jpeg 0.5.19 (LICENSE-MIT)
 
 ~~~~~~text
 MIT License
@@ -9229,9 +9235,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~
 
-### zune-core 0.5.3 (LICENSE-ZLIB)
+### zune-core 0.5.6 (LICENSE-ZLIB)
 
-Geçerli olduğu paketler: zune-core 0.5.3 (LICENSE-ZLIB), zune-jpeg 0.5.15 (LICENSE-ZLIB)
+Geçerli olduğu paketler: zune-core 0.5.6 (LICENSE-ZLIB), zune-jpeg 0.5.19 (LICENSE-ZLIB)
 
 ~~~~~~text
 zlib License
