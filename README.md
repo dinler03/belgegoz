@@ -15,14 +15,16 @@ Windows (x86-64) üzerinde çalışır.
 
 ## Özellikler
 
-- **Klasör açma:** Bir klasördeki (alt klasörler dahil) tüm XML belgeleri listelenir.
-- **Arama:** Unvan, belge numarası, tarih veya tutara göre süzme; ok tuşlarıyla gezinme.
+- **Klasör açma:** Bir klasördeki (en çok beş düzey alt klasör dahil) tüm XML belgeleri listelenir.
+- **Arama:** Unvan, belge numarası, dosya adı, tarih veya tutara göre süzme; ok tuşlarıyla gezinme. Tarih
+  listede göründüğü gibi (ör. `26-11-2026`), tutar para birimi olmadan (ör. `1.252,00`) yazılır.
 - **Sıralama, dönem ve alt toplam:** Tarih, gönderen, tutar veya belge numarasına göre sıralama; aya göre
   süzme; ekranda görünen belgelerin matrah, KDV ve ödenecek tutar toplamı. Para birimleri ve iadeler ayrı
   toplanır, irsaliyeler toplama katılmaz.
 - **Alış / satış:** Mükellef seçilince yalnız onun belgeleri gösterilir; alış ve satış ayrı toplanır ve süzülür.
-  Açılan belgelerin hepsinde geçen tek taraf varsa mükellef kendiliğinden seçilir. Müstahsil makbuzunu
-  düzenleyen için makbuz alıştır. Nihai tüketicilerde ve yurt dışı alıcılarda kullanılan ortak kimlikler
+  Boş listeye en az iki belge açılır ve hepsinde geçen tek taraf varsa mükellef kendiliğinden seçilir. Müstahsil makbuzunu
+  düzenleyen için makbuz alıştır. İade faturası, iade edilen işlemin yönünde sayılır: kestiğiniz iade faturası
+  alış iadesi, size kesilen satış iadesidir. Nihai tüketicilerde ve yurt dışı alıcılarda kullanılan ortak kimlikler
   (ör. 11111111111) mükellef sayılmaz.
 - **GİB düzeni:** GİB logosu, karekod, ETTN, kalem tablosu, vergi kırılımları ve toplamlar.
 - **PDF:** Seçili belgeyi ya da listede görünen belgeleri kaydetme; toplu kayıtta hepsi **tek PDF** dosyası veya
@@ -51,7 +53,8 @@ Hazır programlar deponun [Releases](../../releases) bölümündedir. İsterseni
 
 - **Windows:** Zip dosyasını açın, `belgegoz.exe` dosyasını çift tıklayın.
 - **Linux:** Arşivi açın ve `./belgegoz` komutunu çalıştırın. Arayüz için OpenGL, dosya seçme
-  pencereleri için `xdg-desktop-portal` gerekir; masaüstü dağıtımlarında genellikle kuruludur.
+  pencereleri için `xdg-desktop-portal` (yoksa `zenity`), **Yazdır** ve `--open` için `xdg-open`
+  (`xdg-utils` paketi) gerekir; masaüstü dağıtımlarında genellikle kuruludur.
   0.2.0'dan itibaren arayüz glibc 2.35 ve üstünü ister (ör. Pardus 23, Ubuntu 22.04,
   Debian 12 ve sonrası).
 - **Komut satırı aracı:** `belgegoz-cli` aynı bölümden ayrı indirilir (`belgegoz-cli-…`). Linux
@@ -70,7 +73,8 @@ wget -O ~/.local/share/applications/belgegoz.desktop https://raw.githubuserconte
 
 ### Arayüz
 
-1. **Klasör aç** ile belgelerinizin bulunduğu klasörü seçin (veya **Dosya aç**; sürükle-bırak da çalışır).
+1. **Klasör aç** ile belgelerinizin bulunduğu klasörü seçin (veya **Dosya aç**; Windows'ta ve Linux'un X11
+   oturumunda sürükle-bırak da çalışır, Wayland oturumunda çalışmaz).
    Listede belge varsa program bunların kalıp kalmayacağını sorar.
 2. Soldaki listeden belgeyi seçin. − / + / Sığdır veya Ctrl + fare tekerleği ile yakınlaştırın.
 3. **PDF kaydet** (seçili belge), **Tümünü PDF kaydet** (liste süzülmüşse **Görünenleri PDF kaydet**) veya **Yazdır**
@@ -84,7 +88,7 @@ Komut satırından dosya ya da klasör de verilebilir: `belgegoz faturalar/`
 ```bash
 belgegoz-cli fatura.xml                  # fatura.pdf (XML'in yanına)
 belgegoz-cli fatura.xml -o cikti.pdf     # çıktı yolunu belirt
-belgegoz-cli klasor/ -o pdfler/          # klasördeki tüm .xml dosyaları
+belgegoz-cli klasor/ -o pdfler/          # klasördeki tüm .xml dosyaları (alt klasörler hariç)
 belgegoz-cli fatura.xml --open           # oluştur ve görüntüleyicide aç
 belgegoz-cli --help                      # tüm seçenekler
 ```
@@ -92,7 +96,8 @@ belgegoz-cli --help                      # tüm seçenekler
 Windows'ta bir XML dosyasını `belgegoz-cli.exe` üzerine sürükleyip bırakmak yeterlidir.
 
 Aynı adlı bir PDF zaten varsa üzerine yazılmaz; yenisi `fatura (2).pdf` adıyla kaydedilir. Yalnızca `-o` ile
-adını verdiğiniz PDF dosyasının üzerine yazılır.
+adını verdiğiniz PDF dosyasının üzerine yazılır. Birden çok belge dönüştürülürken `-o` klasör adı sayılır ve her
+belge ayrı PDF olur; tek PDF'te birleştirme yalnızca arayüzdedir.
 
 ## GİB görünüm düzeni
 
@@ -116,7 +121,8 @@ Silinemeyen kopyalar (ör. görüntüleyici dosyayı açık tutuyorsa) bir günd
   tutarları vergi kodu veya adından belirlenir. Resmi kullanımdan önce kontrol edin.
 - Elektronik imza doğrulanmaz.
 - Not alanına `data:...;base64,` olarak gömülen görseller (kaşe, imza, logo) gösterilmez.
-- Uygulama yanıtı ve irsaliye yanıtı XML'leri görüntülenmez (klasör taramasında atlanır).
+- Uygulama yanıtı ve irsaliye yanıtı XML'leri görüntülenmez. Arayüz klasör taramasında bunları atlar;
+  `belgegoz-cli` her biri için hata yazar, diğer dosyaları dönüştürür ve 1 çıkış koduyla biter.
 - **Yazdır** doğrudan yazıcıya göndermez; açılan PDF görüntüleyiciden yazdırılır.
 - 50 MB'tan büyük XML dosyaları açılmaz.
 - Boru dosyaları (dosya gibi görünen, programlar arasında veri aktaran kanallar) ve aygıt dosyaları (donanımı
@@ -125,7 +131,8 @@ Silinemeyen kopyalar (ör. görüntüleyici dosyayı açık tutuyorsa) bir günd
 
 ## Kaynaktan derleme
 
-Güncel kararlı Rust gerekir ([rustup](https://rustup.rs)).
+Güncel kararlı Rust gerekir ([rustup](https://rustup.rs)). Linux'ta ayrıca C derleyicisi ve bağlayıcısı gerekir;
+Debian/Ubuntu için: `sudo apt install build-essential pkg-config`.
 
 ```bash
 cargo build --release                  # yalnızca belgegoz-cli
@@ -166,7 +173,9 @@ src/bin/belgegoz.rs            arayüz
 build.rs                       Windows .exe ikonu
 samples/                       kurgusal örnek belgeler
 assets/                        yazı tipleri, logolar ve uygulama ikonu
-tools/                         lisans bildirimi üreteci
+tests/cli.rs                   komut satırı aracının testleri
+docs/                          ekran resimleri ve indirme düğmeleri
+tools/                         lisans bildirimi ve LISANSLAR.txt üreteçleri
 ```
 
 ## Katkıda bulunma
