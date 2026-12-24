@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -10,17 +10,35 @@ permissions:
 
 jobs:
   kontrol:
+    name: Kontrol (${{ matrix.ad }})
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        include:
+          # Same system as the release build.
+          - ad: Ubuntu 22.04
+            os: ubuntu-latest
+            kap: ubuntu:22.04
+          - ad: Windows
+            os: windows-latest
+            kap: ""
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.kap }}
     steps:
-      - uses: actions/checkout@v5
-      - name: Rust
+      # Runs before checkout: the bare image has no git, curl or compiler.
+      - name: Linux paketleri
+        if: runner.os == 'Linux'
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt,clippy
-          rustup default stable
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential ca-certificates curl git pkg-config
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
       - name: Biçim
         run: cargo fmt --check
       - name: Clippy

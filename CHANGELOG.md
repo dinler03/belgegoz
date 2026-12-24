@@ -3,6 +3,19 @@
 Bu projedeki önemli değişiklikler burada tutulur. Sürüm numaraları [SemVer](https://semver.org/lang/tr/)
 kurallarını izler.
 
+## [0.2.0] - 2026-12-24
+
+Linux arayüzünün sistem gereksinimi değişti ve bütün bağımlılıklar güncellendi.
+
+### Değişenler
+
+- **Linux arayüzü artık glibc 2.35 ve üstünü ister:** Pardus 23, Ubuntu 22.04 LTS, Debian 12 ve sonrası.
+  Pardus 21, Ubuntu 20.04 ve Debian 11 üzerinde açılmaz. Komut satırı aracı statiktir ve bundan etkilenmez.
+- Bütün bağımlılıklar son sürümlerine güncellendi (arayüz: egui 0.38.1). Geri çekilmiş `serde` 1.0.229 ve
+  `pin-project-lite` 0.2.18 sürümleri artık kullanılmıyor.
+- Linux arayüzünün derlenmesinde zig artık kullanılmadığı için lisans bildirimi kaldırıldı.
+- Yayımlanmadan önce Windows programlarının ek DLL istemediği denetlenir.
+
 ## [0.1.6] - 2026-12-22
 
 Yalnız lisans dosyasında değişiklik var; programın davranışı 0.1.5 ile aynıdır.

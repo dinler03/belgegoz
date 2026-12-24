@@ -1,0 +1,41 @@
+# Checked by the weekly security workflow. Run locally with: cargo deny check
+
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "x86_64-pc-windows-gnu"]
+all-features = true
+
+[advisories]
+# Known vulnerabilities always fail the check.
+yanked = "deny"
+unsound = "all"
+# Unmaintained crates only matter here when this project depends on them directly.
+unmaintained = "workspace"
+ignore = [
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser reads only the bundled fonts; no fixed version exists" },
+]
+
+[licenses]
+# Licences that can be combined with GPL-3.0-or-later.
+allow = [
+    "GPL-3.0-or-later",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "BSL-1.0",
+    "Unicode-3.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
