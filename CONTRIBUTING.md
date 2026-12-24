@@ -35,8 +35,9 @@ cargo test --features gui
   ```
 
 - Bağımlılık eklediyseniz veya güncellediyseniz `python3 tools/third_party_licenses.py` çalıştırın.
-- `cargo deny check` bilinen güvenlik açıklarını ve lisansları `deny.toml` kurallarına göre denetler. Aynı denetim,
-  bağımlılıklar değişince ve haftada bir GitHub'da da çalışır.
+- `cargo deny check` bilinen güvenlik açıklarını ve lisansları `deny.toml` kurallarına göre denetler;
+  `cargo audit --deny unsound --deny yanked` kilit dosyasındaki bütün paketleri tarar. Aynı denetimler,
+  bağımlılıklar değişince ve haftada bir GitHub'da da yapılır.
 - Görünüm değişikliklerinde GİB örnek şablonlarını ve Karekod Standardı Kılavuzu'nu esas alın.
 - Uygulama ikonu `python3 assets/icon/make_icon.py` ile üretilir; PNG/ICO/SVG dosyalarını elle değiştirmeyin.
 - Saygılı ve yapıcı bir dil kullanın; kişisel saldırı ve tacize izin verilmez.
