@@ -18,8 +18,8 @@ env:
   SURUM: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'deneme' }}
 
 jobs:
-  derle:
-    name: Derle
+  derle-linux:
+    name: Derle (Linux)
     runs-on: ubuntu-latest
     # A Linux binary does not start on distributions older than its build system.
     # Ubuntu 22.04 LTS has glibc 2.35.
@@ -33,7 +33,7 @@ jobs:
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            build-essential ca-certificates curl gcc-mingw-w64-x86-64 git pkg-config python3 zip
+            build-essential ca-certificates curl git pkg-config python3
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -47,13 +47,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: stable
-          targets: x86_64-pc-windows-gnu, x86_64-unknown-linux-musl
+          targets: x86_64-unknown-linux-musl
       - name: Derle
         run: |
           # Komut satırı aracı statiktir, glibc istemez.
           cargo build --locked --release --features gui --bin belgegoz --target x86_64-unknown-linux-gnu
           cargo build --locked --release --bin belgegoz-cli --target x86_64-unknown-linux-musl
-          cargo build --locked --release --features gui --target x86_64-pc-windows-gnu
       - name: Linux uyumluluk denetimi
         run: |
           en_yeni=$(objdump -T target/x86_64-unknown-linux-gnu/release/belgegoz | grep -oE 'GLIBC_[0-9.]+' | sort -uV | tail -1)
@@ -63,7 +62,36 @@ jobs:
           if objdump -p target/x86_64-unknown-linux-musl/release/belgegoz-cli | grep NEEDED; then
             echo "Komut satırı aracı statik değil"; exit 1
           fi
-      - name: Windows ek dosya denetimi
+      - name: Paketle
+        run: |
+          bash tools/paketle.sh belgegoz linux target/x86_64-unknown-linux-gnu/release/belgegoz "$SURUM"
+          bash tools/paketle.sh belgegoz-cli linux target/x86_64-unknown-linux-musl/release/belgegoz-cli "$SURUM"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paket-linux
+          path: paket/
+          if-no-files-found: error
+
+  # Built outside the old container: Rust needs binutils 2.44 or newer for Windows,
+  # and Ubuntu 22.04 ships 2.38, which produces programs that crash at startup.
+  derle-windows:
+    name: Derle (Windows)
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Araçlar
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 zip
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-gnu
+      - name: Derle
+        run: cargo build --locked --release --features gui --target x86_64-pc-windows-gnu
+      - name: Ek dosya denetimi
         run: |
           # Compiler runtime DLLs are not part of Windows and must be linked statically.
           for program in belgegoz belgegoz-cli; do
@@ -73,35 +101,58 @@ jobs:
               echo "$program.exe ek DLL istiyor"; exit 1
             fi
           done
+      - name: Bağlayıcı hatası denetimi
+        run: python3 tools/pe_denetle.py target/x86_64-pc-windows-gnu/release/{belgegoz,belgegoz-cli}.exe
       - name: Paketle
         run: |
-          # Arşivlerde yalnız program ve lisanslar bulunur; iç klasör yoktur.
-          mkdir paket
-          paketle() { # paket adı, sistem, program yolu
-            ad="$1-$SURUM-$2-x86_64" program=$(basename "$3")
-            mkdir -p "hazirlik/$ad"
-            cp "$3" "hazirlik/$ad"
-            python3 tools/lisanslar.py "$2" "$1" "$SURUM" > "hazirlik/$ad/LISANSLAR.txt"
-            if [ "$2" = linux ]; then
-              tar -czf "paket/$ad.tar.gz" -C "hazirlik/$ad" "$program" LISANSLAR.txt
-            else
-              (cd "hazirlik/$ad" && zip "../../paket/$ad.zip" "$program" LISANSLAR.txt)
-            fi
-          }
-          paketle belgegoz linux target/x86_64-unknown-linux-gnu/release/belgegoz
-          paketle belgegoz-cli linux target/x86_64-unknown-linux-musl/release/belgegoz-cli
-          paketle belgegoz windows target/x86_64-pc-windows-gnu/release/belgegoz.exe
-          paketle belgegoz-cli windows target/x86_64-pc-windows-gnu/release/belgegoz-cli.exe
+          bash tools/paketle.sh belgegoz windows target/x86_64-pc-windows-gnu/release/belgegoz.exe "$SURUM"
+          bash tools/paketle.sh belgegoz-cli windows target/x86_64-pc-windows-gnu/release/belgegoz-cli.exe "$SURUM"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: paket
+          name: paket-windows
           path: paket/
           if-no-files-found: error
+
+  # Runs the packaged programs on real Windows before anything is published.
+  dene-windows:
+    name: Windows'ta çalıştır
+    needs: derle-windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: paket-windows
+          path: paket
+      - name: Programları çalıştır
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($zip in Get-ChildItem paket/*.zip) { Expand-Archive $zip.FullName -DestinationPath deneme -Force }
+          ./deneme/belgegoz-cli.exe --version
+          if ($LASTEXITCODE -ne 0) { throw "belgegoz-cli açılmadı: $LASTEXITCODE" }
+          ./deneme/belgegoz-cli.exe samples -o pdf
+          if ($LASTEXITCODE -ne 0) { throw "dönüştürme başarısız: $LASTEXITCODE" }
+          $beklenen = @(Get-ChildItem samples/*.xml).Count
+          $cikan = @(Get-ChildItem pdf/*.pdf).Count
+          if ($cikan -ne $beklenen) { throw "$beklenen belgeden $cikan PDF çıktı" }
+          # The test machine may lack OpenGL, so only a memory fault (0xC0000005) counts.
+          $arayuz = Start-Process ./deneme/belgegoz.exe -ArgumentList samples -PassThru
+          $null = $arayuz.Handle
+          if ($arayuz.WaitForExit(15000)) {
+            "Arayüz kapandı, çıkış kodu: $($arayuz.ExitCode)"
+            if ($arayuz.ExitCode -eq -1073741819) { throw "arayüz bellek hatasıyla çöktü" }
+          } else {
+            Stop-Process -Id $arayuz.Id
+            "Arayüz 15 saniye sonra hâlâ açık"
+          }
 
   yayimla:
     name: Yayımla
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-    needs: derle
+    needs: [derle-linux, derle-windows, dene-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -111,7 +162,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: paket
+          pattern: paket-*
+          merge-multiple: true
           path: paket
       - name: Yayımla
         env:

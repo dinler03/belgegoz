@@ -5,6 +5,10 @@ kurallarını izler.
 
 ## [0.2.0] - 2026-12-24
 
+> [!WARNING]
+> **Windows dosyaları 25.12.2026'da yenilendi.** İlk yayımlanan `0.2.0` Windows programları açılışta çöküyordu.
+> Daha önce indirdiyseniz yeniden indirin; sürüm numarası aynıdır.
+
 Linux arayüzünün sistem gereksinimi değişti ve bütün bağımlılıklar güncellendi.
 
 ### Değişenler

@@ -144,7 +144,8 @@ cargo test
 
 Çıktılar `target/release/` altında oluşur.
 
-Linux'tan Windows için çapraz derleme (Debian/Ubuntu):
+Linux'tan Windows için çapraz derleme (Debian/Ubuntu). Bağlayıcı **binutils 2.44 veya daha yeni** olmalıdır
+(Debian 13, Ubuntu 25.04 ve sonrası); eskisiyle derlenen program hatasız derlenir ama Windows'ta açılışta çöker:
 
 ```bash
 rustup target add x86_64-pc-windows-gnu
@@ -177,7 +178,7 @@ samples/                       kurgusal örnek belgeler
 assets/                        yazı tipleri, logolar ve uygulama ikonu
 tests/cli.rs                   komut satırı aracının testleri
 docs/                          ekran resimleri ve indirme düğmeleri
-tools/                         lisans bildirimi ve LISANSLAR.txt üreteçleri
+tools/                         lisans üreteçleri, paketleme ve .exe denetimi
 ```
 
 ## Katkıda bulunma
