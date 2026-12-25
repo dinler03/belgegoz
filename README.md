@@ -51,7 +51,9 @@ Windows (x86-64) üzerinde çalışır.
 Hazır programlar deponun [Releases](../../releases) bölümündedir. İsterseniz
 [kaynaktan da derleyebilirsiniz](#kaynaktan-derleme).
 
-- **Windows:** Zip dosyasını açın, `belgegoz.exe` dosyasını çift tıklayın.Program dijital olarak imzalı olmadığı için Windows "bilinmeyen yayıncı" uyarısı gösterebilir; Ek bilgi → Yine de çalıştır ile açabilirsiniz.
+- **Windows:** Zip dosyasını açın, `belgegoz.exe` dosyasını çift tıklayın. Program dijital olarak
+  imzalı olmadığı için Windows "bilinmeyen yayıncı" uyarısı gösterebilir; **Ek bilgi → Yine de çalıştır** ile
+  açabilirsiniz.
 - **Linux:** Arşivi açın ve `./belgegoz` komutunu çalıştırın. Arayüz için OpenGL, dosya seçme
   pencereleri için `xdg-desktop-portal` (yoksa `zenity`), **Yazdır** ve `--open` için `xdg-open`
   (`xdg-utils` paketi) gerekir; masaüstü dağıtımlarında genellikle kuruludur.
